@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Communication Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d3561 0%, #1a1f3a 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .provenance {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            margin-bottom: 15px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .search-section {
+            padding: 30px 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2d3561;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #2d3561;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .command {
+            background: #2d3561;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background: #fff59d;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        footer {
+            background: #000000;
+            color: #808080;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            color: #808080;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            color: #808080;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #808080;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .provenance {
+                font-size: 0.7rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .search-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="provenance">An Ideas to Life experiment</div>
+            <h1>🎤 Leadership Communication Cheat Sheet</h1>
+            <p class="subtitle">Frameworks for leading in English, with an Enterprise Architect interview example</p>
+        </header>
+
+        <div class="search-section">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search frameworks, phrases, or interview answers...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="speak">Speak to Be Heard</button>
+                <button class="filter-btn" data-filter="listen">Listen & Align</button>
+                <button class="filter-btn" data-filter="direction">Give Direction</button>
+                <button class="filter-btn" data-filter="meetings">Managerial</button>
+                <button class="filter-btn" data-filter="difficult">Challenging</button>
+                <button class="filter-btn" data-filter="interview">Interview Playbook</button>
+                <button class="filter-btn" data-filter="tips">Tips & Gotchas</button>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+<div class="section" data-category="speak"><h2 class="section-title">Speak to Be Heard</h2><div class="tip"><div class="tip-title">🎯 Core idea</div>Structure is a non-native speaker&rsquo;s best friend. When language is imperfect, a clear sequence carries the message. <strong>Not your accent&mdash;your articulation.</strong></div><div class="card"><div class="card-title">Three habits</div><table><thead><tr><th>Habit</th><th>Why it works</th></tr></thead><tbody><tr><td><strong>Short, direct sentences</strong></td><td>Complex phrasing does not signal intelligence. Clarity does.</td></tr><tr><td><strong>Pause before you answer</strong></td><td>A beat of silence tells the room you chose your words.</td></tr><tr><td><strong>Ask for clarification</strong></td><td>Not a sign of limited English. It is what confident leaders do.</td></tr></tbody></table></div><div class="card"><div class="card-title">Sound clarity</div><p>Pick the two or three sounds that cause the most friction for speakers of your language. Practice them deliberately.</p></div><div class="card"><div class="card-title">Interview-ready phrases</div><div class="command">Let me make sure I answer the right question: do you want the process, or how I ran it day to day?<br>(pause) The short version is...<br>Could you say more about what you mean by &quot;operate&quot;?</div></div></div>
+<div class="section" data-category="listen"><h2 class="section-title">Listen & Align</h2><div class="card"><div class="card-title">Three levels of listening</div><table><thead><tr><th>Level</th><th>Focus</th></tr></thead><tbody><tr><td><strong>1 &mdash; Me</strong></td><td>What you want to say next</td></tr><tr><td><strong>2 &mdash; You</strong></td><td>Their words and non-verbal cues</td></tr><tr><td><strong>3 &mdash; Us</strong></td><td>The dynamic, the emotions, what is between you. Level 3 is where the real conversation starts.</td></tr></tbody></table></div><div class="card"><div class="card-title">Notice incongruity</div><p>Every conversation has an <strong>informational</strong> layer (facts, decisions) and a <strong>relational</strong> layer (trust, tension, resistance). When words and body language do not match, explore it.</p><div class="command">I&rsquo;m hearing that you agree, but I&rsquo;m sensing some hesitation. What&rsquo;s on your mind?</div></div><div class="card"><div class="card-title">Loop for understanding</div><p>Summarize in your own words <em>before</em> adding your view. Then pause.</p><div class="command">What I&rsquo;m hearing is that the timeline feels unrealistic and that&rsquo;s creating pressure for the team. Is that right?</div></div><div class="card"><div class="card-title">Ask open questions</div><div class="command">Can you walk me through what happened?<br>What do you think would help most right now?<br>What&rsquo;s on your mind?</div></div></div>
+<div class="section" data-category="direction"><h2 class="section-title">Give Clear Direction</h2><div class="tip"><div class="tip-title">🧭 Vision &rsaquo; Commitment &rsaquo; Execution</div>Non-native speakers often over-explain when delegating. A clear sequence replaces extra words. <strong>Start with the why. Always.</strong></div><div class="card"><div class="card-title">The sequence</div><table><thead><tr><th>Step</th><th>Ask</th></tr></thead><tbody><tr><td><strong>Vision</strong></td><td>What is the goal and why does it matter?</td></tr><tr><td><strong>Commitment</strong></td><td>Are we aligned? Address concerns before moving on.</td></tr><tr><td><strong>Execution</strong></td><td>What, by when? Let the team define it and agree what done looks like.</td></tr></tbody></table></div><div class="card"><div class="card-title">Four levels of delegation</div><table><thead><tr><th>Level</th><th>Example</th></tr></thead><tbody><tr><td><strong>By task</strong></td><td>&quot;Write this report by Friday.&quot;</td></tr><tr><td><strong>By process</strong></td><td>&quot;Share this report every Friday&mdash;here&rsquo;s how.&quot;</td></tr><tr><td><strong>By goal</strong></td><td>&quot;This is the outcome we need. Find the best way.&quot;</td></tr><tr><td><strong>By anticipation</strong></td><td>They act without being asked because they understand what matters.</td></tr></tbody></table><p style="margin-top:10px;">Most managers stay at task and process. Higher level, fewer words.</p></div><div class="card"><div class="card-title">Define what &ldquo;done&rdquo; means</div><table><thead><tr><th>Vague</th><th>Clear</th></tr></thead><tbody><tr><td>&quot;We need a clock for the meeting room.&quot; &rarr; a package arrives.</td><td>&quot;The meeting room has a visible, working clock so people don&rsquo;t check their phones.&quot;</td></tr></tbody></table></div></div>
+<div class="section" data-category="meetings"><h2 class="section-title">Managerial Conversations</h2><div class="card"><div class="card-title">1:1s &mdash; Celebrations &rsaquo; Challenges &rsaquo; Commitments</div><div class="command">What&rsquo;s going well?<br>What&rsquo;s challenging right now?<br>What are your next steps?</div><p style="margin-top:10px;">Commitments = who does what, by when. That is where accountability lives.</p></div><div class="card"><div class="card-title">Meetings &mdash; Topic &rsaquo; Goal &rsaquo; Outcome</div><p>Set it in the invite. Align at the start. Steer if things drift. State the outcome before you close.</p><div class="command">What did we decide? Who owns what? What happens next?</div></div><div class="card"><div class="card-title">Upward &mdash; Goal &rsaquo; Problem &rsaquo; Solution</div><table><thead><tr><th>Step</th><th>Do this</th></tr></thead><tbody><tr><td><strong>Goal</strong></td><td>Connect to the bigger picture.</td></tr><tr><td><strong>Problem</strong></td><td>Be specific about the obstacle. No background tour.</td></tr><tr><td><strong>Solution</strong></td><td>Recommend clearly. Name what you need: decision, support, or resources.</td></tr></tbody></table><p style="margin-top:10px;">Senior leaders do not need more information. They need clarity to decide.</p></div></div>
+<div class="section" data-category="difficult"><h2 class="section-title">Challenging Conversations</h2><div class="tip"><div class="tip-title">⚠️ Plan your words</div>In English, a word that feels direct may land as aggressive. Plan the words before you are in the room. Then lead with your presence.</div><div class="card"><div class="card-title">Tension &rsaquo; Intention &rsaquo; Invitation</div><table><thead><tr><th>Step</th><th>Do this</th></tr></thead><tbody><tr><td><strong>Tension</strong></td><td>Name the issue. Facts only, no blame.</td></tr><tr><td><strong>Intention</strong></td><td>Say what you want: to resolve, not to blame.</td></tr><tr><td><strong>Invitation</strong></td><td>Ask for their view before you deliver yours.</td></tr></tbody></table><div class="command">I noticed we missed two deadlines this month. I want to keep our commitments to clients. How do you see this?</div></div><div class="card"><div class="card-title">React vs Respond</div><p><strong>React:</strong> defend instinctively; it becomes you vs. them. <strong>Respond:</strong> pause two seconds and get curious. Ask a genuine question before asserting.</p><div class="command">Help me understand your point of view.</div></div></div>
+<div class="section" data-category="interview"><h2 class="section-title">Interview Playbook: Ideas › Build › Run</h2><div class="tip"><div class="tip-title">🎤 The question</div><strong>&quot;How have you designed and operated an &lsquo;Ideas &rsaquo; Build &rsaquo; Run&rsquo; use-case governance process in practice?&quot;</strong><br><br>Two verbs hide in it: <em>designed</em> and <em>operated</em>. Cover both. Replace the [brackets] below with your real facts and numbers. Never use a sample figure as your own.</div><div class="card"><div class="card-title">Step 0 &mdash; Loop before you answer</div><div class="command">Let me make sure I cover what you need. You want to know how I set up the governance, and how it ran day to day. Is that right?<br>(pause) Let me start with the goal.</div></div><div class="card"><div class="card-title">Step 1 &mdash; Structure the answer: Goal &rsaquo; Problem &rsaquo; Solution</div><table><thead><tr><th>Part</th><th>What you say</th></tr></thead><tbody><tr><td><strong>Goal</strong></td><td>Move AI use cases from idea to production fast, safely, with clear ownership.</td></tr><tr><td><strong>Problem</strong></td><td>Pilots without owners, no shared criteria, risk found too late.</td></tr><tr><td><strong>Solution</strong></td><td>Three stages, one gate each, one named owner each. Then results.</td></tr></tbody></table></div><div class="card"><div class="card-title">Step 2 &mdash; The governance in one table</div><table><thead><tr><th>Stage</th><th>Gate question &middot; owner &middot; evidence</th></tr></thead><tbody><tr><td><strong>Ideas</strong></td><td>Is it worth doing? Business sponsor decides. Evidence: problem statement, value hypothesis, data availability, initial risk tier.</td></tr><tr><td><strong>Build</strong></td><td>Is it safe and architecturally sound? Architecture and risk review decides. Evidence: pilot results, guardrails, security and data review, integration pattern.</td></tr><tr><td><strong>Run</strong></td><td>Is it still delivering? Product owner decides. Evidence: usage, quality and cost metrics, incident log, review date or retire decision.</td></tr></tbody></table></div><div class="card"><div class="card-title">Step 3 &mdash; Sample 90-second answer (adapt to your facts)</div><div class="command"><strong>Goal.</strong> At [company], the goal was to turn AI ideas into production value quickly, without losing control of risk.<br><strong>Problem.</strong> We had many pilots and no shared criteria. Some had no owner. Risk was found late.<br><strong>Solution.</strong> I designed three stages.<br>In Ideas, every proposal used one intake page: problem, expected value, data, risk tier. A sponsor had to commit before we started.<br>In Build, I led the architecture review. We checked data access, guardrails, and the integration pattern. Low-risk cases moved fast. High-risk cases got a deeper review.<br>In Run, each use case had an owner, quality and cost metrics, and a review date. If it stopped delivering, we retired it.<br><strong>Result.</strong> [Time from idea to production fell from X to Y. N use cases reached Run. M were stopped early.]<br>I can walk you through one use case end to end, if that helps.</div></div><div class="card"><div class="card-title">Step 4 &mdash; Follow-ups you may get</div><table><thead><tr><th>Recruiter asks</th><th>Short answer pattern</th></tr></thead><tbody><tr><td>&quot;How did you handle pushback?&quot;</td><td>Use Tension &rsaquo; Intention &rsaquo; Invitation (see next row).</td></tr><tr><td>Example reply</td><td>A team wanted to skip the Build review. I said: &quot;This use case touches customer data and the review is still open. I want to help you launch on time. What is your main concern about the review?&quot; Then I listened, and we agreed a fast-track for low-risk cases.</td></tr><tr><td>&quot;What does done mean at each gate?&quot;</td><td>Define the exit evidence per stage, as in the table above. Done = a decision with a named owner, not a finished document.</td></tr><tr><td>&quot;How did you delegate the reviews?&quot;</td><td>Delegation by goal: &quot;Every high-risk case gets reviewed within five days.&quot; Review leads chose the method. Over time they acted by anticipation.</td></tr><tr><td>&quot;How did you report to leadership?&quot;</td><td>Goal &rsaquo; Problem &rsaquo; Solution: &quot;The goal is [X]. Review delays are the blocker. I recommend a fast-track tier. I need your approval by [date].&quot;</td></tr><tr><td>&quot;How do you measure success?&quot;</td><td>Lead time, share of use cases reaching Run, value delivered, incidents, and use cases retired on purpose.</td></tr></tbody></table></div><div class="card"><div class="card-title">Step 5 &mdash; Close with Level 3 listening</div><div class="command">Is this the kind of governance you are looking to build here, or is your situation different?<br>What is the biggest obstacle your teams face today from idea to production?</div></div></div>
+<div class="section" data-category="tips"><h2 class="section-title">Tips & Gotchas</h2><div class="card"><div class="card-title">Common mistakes</div><ul style="margin: 10px 0 10px 20px;"><li><strong>Over-explaining:</strong> more words will not fix language doubt. Use the sequence.</li><li><strong>Only describing the design:</strong> the question also asks how you <em>operated</em> it.</li><li><strong>Naming no owners or metrics:</strong> governance without owners is a slide deck.</li><li><strong>Defending when challenged:</strong> pause, then ask a genuine question.</li><li><strong>Memorizing a script:</strong> memorize the sequence, not the sentences.</li></ul></div><div class="card"><div class="card-title">AI as a language and thinking partner</div><ul style="margin: 10px 0 10px 20px;"><li><strong>Translate your thinking:</strong> draft in your language, let AI move it to English.</li><li><strong>Check your message lands:</strong> test tone and intent.</li><li><strong>Close the context gap:</strong> understand idioms before you respond.</li></ul><p>Not your ghostwriter. Guardrail: <strong>your voice, your judgment.</strong></p><div class="command">Here is my answer to &quot;How have you operated Ideas-Build-Run governance?&quot; Check that it is clear, direct, and has no unclear phrasing. Keep my voice.</div></div></div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>No results found. Try a different search term or filter.</p>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-title">Ideas to Life</div>
+                <div class="footer-subtitle">Published by Alexandre Franco · <a href="https://ideas-to-life.ai" target="_blank">ideas-to-life.ai</a></div>
+                <div class="footer-tagline">
+                    Turning ideas into consumer experiences with Generative AI.<br>
+                    — Built with transparency. Shipped with intent.
+                </div>
+                <div class="footer-links">
+                    <span>© 2026 Ideas to Life. All rights reserved.</span>
+                    <span>·</span>
+                    <a href="#" target="_blank">RSS</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const searchBox = document.getElementById('searchBox');
+        const content = document.getElementById('content');
+        const sections = document.querySelectorAll('.section');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+
+        let currentFilter = 'all';
+
+        // Search functionality
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filterContent(searchTerm, currentFilter);
+        });
+
+        // Filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                currentFilter = button.dataset.filter;
+                filterContent(searchBox.value.toLowerCase(), currentFilter);
+            });
+        });
+
+        function filterContent(searchTerm, filter) {
+            let visibleCount = 0;
+
+            sections.forEach(section => {
+                const category = section.dataset.category;
+                
+                // Check if category matches the filter
+                const matchesFilter = filter === 'all' || category === filter;
+                
+                // For search, check both section title and individual cards
+                let matchesSearch = searchTerm === '';
+                let hasMatchingCards = false;
+                
+                if (searchTerm !== '') {
+                    const sectionTitle = section.querySelector('.section-title').textContent.toLowerCase();
+                    const cards = section.querySelectorAll('.card, .tip');
+                    
+                    // Check section title
+                    if (sectionTitle.includes(searchTerm)) {
+                        matchesSearch = true;
+                    }
+                    
+                    // Check individual cards and hide/show them
+                    cards.forEach(card => {
+                        const cardText = card.textContent.toLowerCase();
+                        if (cardText.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            matchesSearch = true;
+                            hasMatchingCards = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                } else {
+                    // Show all cards when no search term
+                    const cards = section.querySelectorAll('.card, .tip');
+                    cards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                }
+
+                if (matchesSearch && matchesFilter) {
+                    section.classList.remove('hidden');
+                    visibleCount++;
+                    
+                    // Highlight search term
+                    if (searchTerm !== '') {
+                        highlightText(section, searchTerm);
+                    } else {
+                        removeHighlights(section);
+                    }
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function highlightText(element, searchTerm) {
+            const cards = element.querySelectorAll('.card, .tip');
+            cards.forEach(card => {
+                const cardTitle = card.querySelector('.card-title, .tip-title');
+                if (cardTitle) {
+                    const text = cardTitle.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        card.style.borderLeftColor = '#ffc107';
+                        card.style.background = '#fff9e6';
+                    }
+                }
+            });
+        }
+
+        function removeHighlights(element) {
+            const cards = element.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.style.borderLeftColor = '#667eea';
+                card.style.background = '#f8f9fa';
+            });
+            const tips = element.querySelectorAll('.tip');
+            tips.forEach(tip => {
+                tip.style.borderLeftColor = '#ffc107';
+                tip.style.background = '#fff3cd';
+            });
+        }
+
+        // Add copy functionality to code blocks
+        document.querySelectorAll('.command').forEach(cmd => {
+            cmd.style.cursor = 'pointer';
+            cmd.title = 'Click to copy';
+            cmd.addEventListener('click', () => {
+                const text = cmd.textContent.replace(/\s+/g, ' ').trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = cmd.style.background;
+                    cmd.style.background = '#4caf50';
+                    setTimeout(() => {
+                        cmd.style.background = original;
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

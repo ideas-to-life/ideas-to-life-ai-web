@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoring an Architect — SOP Cheat Sheet</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #2d3561 0%, #1a1f3a 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.header-brand-logo {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-brand-logo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.header-brand-logo img { height: 40px; width: auto; display: block; }
+.header-brand-text { font-size: 1.3rem; font-weight: 600; letter-spacing: 0.5px; }
+
+.provenance {
+    font-size: 0.75rem;
+    opacity: 0.5;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 10px; }
+.subtitle { opacity: 0.9; font-size: 1.1rem; }
+
+.search-section {
+    padding: 30px 40px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.search-box {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.search-box:focus {
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(118,75,162,0.1);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+.content { padding: 40px; }
+
+.section { margin-bottom: 40px; transition: opacity 0.3s; }
+.section.hidden { display: none; }
+
+.section-title {
+    font-size: 1.8rem;
+    color: #2d3561;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #667eea;
+}
+
+.card {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    line-height: 1.7;
+}
+
+.card:hover { background: #e9ecef; transform: translateX(5px); }
+
+.card-title {
+    font-size: 1.2rem;
+    color: #2d3561;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card p { margin-bottom: 10px; }
+.card ul, .card ol { margin: 8px 0 10px 22px; }
+.card li { margin-bottom: 7px; }
+.card a { color: #667eea; text-decoration: none; }
+.card a:hover { text-decoration: underline; }
+
+.tip {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px 18px;
+    margin: 15px 0;
+    border-radius: 6px;
+    line-height: 1.7;
+}
+.tip-title { font-weight: 700; color: #856404; margin-bottom: 6px; }
+
+.command {
+    background: #2d3561;
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    margin: 10px 0;
+    font-size: 13.5px;
+    overflow-x: auto;
+    line-height: 1.6;
+}
+
+/* Stage cards for the mentoring cycle */
+.stage-card {
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    line-height: 1.7;
+}
+.stage-card:hover { transform: translateX(5px); box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+.stage-card.blue   { background: #eff6ff; border-color: #3b82f6; }
+.stage-card.green  { background: #f0fdf4; border-color: #22c55e; }
+.stage-card.amber  { background: #fffbeb; border-color: #f59e0b; }
+.stage-card.purple { background: #faf5ff; border-color: #a855f7; }
+
+.stage-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
+.stage-card.blue   .stage-name { color: #1d4ed8; }
+.stage-card.green  .stage-name { color: #15803d; }
+.stage-card.amber  .stage-name { color: #b45309; }
+.stage-card.purple .stage-name { color: #7e22ce; }
+
+.stage-tagline { font-style: italic; opacity: 0.75; margin-bottom: 14px; font-size: 0.95rem; }
+
+.stage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.stage-box {
+    background: rgba(255,255,255,0.7);
+    border-radius: 6px;
+    padding: 12px 14px;
+}
+
+.stage-box-title {
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+    opacity: 0.7;
+}
+
+.stage-box p, .stage-box li { font-size: 0.92rem; }
+.stage-box ul { margin-left: 16px; }
+.stage-box li { margin-bottom: 3px; }
+
+table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #dee2e6; font-size: 0.93rem; }
+th { background: #667eea; color: white; font-weight: 600; }
+tr:hover td { background: #f0f4ff; }
+
+code {
+    background: #2d3561;
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85em;
+}
+
+.no-results { text-align: center; padding: 60px 20px; color: #6c757d; font-size: 1.2rem; }
+
+footer { background: #000; color: #808080; padding: 30px 20px; text-align: center; font-size: 0.9rem; }
+.footer-content { max-width: 800px; margin: 0 auto; }
+.footer-title { color: white; font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; }
+.footer-subtitle { color: #808080; margin-bottom: 20px; line-height: 1.6; }
+.footer-tagline { font-style: italic; color: #808080; margin: 20px 0; line-height: 1.8; }
+.footer-links {
+    margin-top: 20px; padding-top: 20px; border-top: 1px solid #333;
+    display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+footer a { color: #808080; text-decoration: none; transition: color 0.3s; }
+footer a:hover { color: #667eea; }
+
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    .content { padding: 20px; }
+    .search-section { padding: 20px; }
+    .stage-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <header>
+        <div class="header-brand">
+            <div class="header-brand-logo">
+                <img src="ideas-to-life-logo.png" alt="Ideas to Life">
+            </div>
+            <span class="header-brand-text">Ideas to Life</span>
+        </div>
+        <div class="provenance">An Ideas to Life experiment</div>
+        <h1>🧭 Mentoring an Architect — SOP Cheat Sheet</h1>
+        <p class="subtitle">A practical, repeatable playbook for mentoring an architect from onboarding to independence</p>
+    </header>
+
+    <div class="search-section">
+        <input type="text" id="searchBox" class="search-box" placeholder="Search stages, cadences, skills, templates...">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="foundations">Foundations</button>
+            <button class="filter-btn" data-filter="stages">The 4 Stages</button>
+            <button class="filter-btn" data-filter="cadence">Cadence & Rituals</button>
+            <button class="filter-btn" data-filter="skills">Skills to Build</button>
+            <button class="filter-btn" data-filter="templates">Templates</button>
+            <button class="filter-btn" data-filter="pitfalls">Pitfalls</button>
+        </div>
+    </div>
+
+    <div class="content" id="content">
+
+        <!-- ══════════════════ FOUNDATIONS ══════════════════ -->
+        <div class="section" data-category="foundations">
+            <h2 class="section-title">Foundations — What Mentoring an Architect Actually Means</h2>
+
+            <div class="card">
+                <div class="card-title">Mentor, Not Manager</div>
+                <p>Mentoring an architect is fundamentally different from managing one. A manager owns outcomes and directs work; a mentor owns the <strong>growth of judgement</strong> and lets the mentee own the work. Your job isn't to hand them the right architecture — it's to build the muscle they use to arrive at good architectures on their own, long after you've stopped being in the room.</p>
+                <p>The test of a good mentoring relationship isn't "did they produce a good design this week" — it's "are they asking better questions, catching more trade-offs, and needing you less, three months from now than they do today."</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">The Three Dimensions You're Developing</div>
+                <ul>
+                    <li><strong>Technical judgement:</strong> Recognising trade-offs, evaluating patterns against context, knowing when "good enough" beats "theoretically correct".</li>
+                    <li><strong>Communication & influence:</strong> Explaining architecture to non-architects, defending decisions under pressure, writing that a stakeholder will actually read.</li>
+                    <li><strong>Professional identity:</strong> Confidence to disagree with a senior stakeholder, comfort with ambiguity, and the habit of documenting <em>why</em>, not just <em>what</em>.</li>
+                </ul>
+                <p>Most mentoring programmes over-index on the first dimension and under-invest in the other two — yet it's usually communication and identity gaps, not technical ones, that cap a mid-level architect's progression.</p>
+            </div>
+
+            <div class="tip">
+                <div class="tip-title">💡 Mental Model: Scaffolding, Not Rescuing</div>
+                Think of yourself as scaffolding on a building under construction — present, load-bearing at first, but designed to be progressively removed. Every time you solve a problem for your mentee instead of walking them to the solution, you leave the scaffolding up a little longer than it needs to be. The skill of mentoring is knowing exactly how much support to remove at each stage, and when.
+            </div>
+
+            <div class="card">
+                <div class="card-title">Why an SOP Helps — Even for Something as "Soft" as Mentoring</div>
+                <p>Mentoring conversations can drift into whatever is urgent that week, which feels responsive but often means the mentee's actual growth areas never get systematically addressed. A lightweight SOP — a repeatable structure of stages, cadences, and artifacts — ensures that:</p>
+                <ul>
+                    <li>Growth areas are identified deliberately, not just reactively</li>
+                    <li>Progress is visible and reviewable, not just felt</li>
+                    <li>The relationship has a natural arc toward independence, rather than continuing indefinitely by default</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ══════════════════ THE 4 STAGES ══════════════════ -->
+        <div class="section" data-category="stages">
+            <h2 class="section-title">The Four-Stage Mentoring Cycle</h2>
+
+            <div class="card" style="margin-bottom:25px;">
+                <p>This cycle mirrors a <strong>Discover → Design → Deliver → Improve</strong> rhythm — the same shape as a well-run engagement, applied to a person instead of a project. Run it once at the relationship's outset for the overall arc, and again in miniature every quarter.</p>
+            </div>
+
+            <div class="stage-card blue">
+                <div class="stage-name">1. Discover — Baseline the Person</div>
+                <div class="stage-tagline">"Before you can grow someone, you need to know where they actually stand"</div>
+                <p>Spend the first 1–2 sessions understanding their current technical range, communication comfort, career goals, and — critically — where their <em>self-assessment</em> diverges from your observation of them. That gap is often the most useful signal you'll get all year.</p>
+                <div class="stage-grid">
+                    <div class="stage-box">
+                        <div class="stage-box-title">What to Do</div>
+                        <ul>
+                            <li>Structured intake conversation (goals, history, gaps)</li>
+                            <li>Review 1–2 of their past design artifacts together</li>
+                            <li>Ask them to self-rate across technical/communication/identity</li>
+                        </ul>
+                    </div>
+                    <div class="stage-box">
+                        <div class="stage-box-title">Output</div>
+                        <p>A one-page baseline: current level, stated goals, 2–3 development priorities you both agree on.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card purple">
+                <div class="stage-name">2. Design — Build the Development Plan</div>
+                <div class="stage-tagline">"A goal without a mechanism is a wish"</div>
+                <p>Turn the baseline into a concrete plan: which real work will stretch them, what cadence you'll meet at, and what "good" looks like at the next check-in. Anchor every development priority to real work already in flight — mentoring bolted onto invented exercises rarely sticks.</p>
+                <div class="stage-grid">
+                    <div class="stage-box">
+                        <div class="stage-box-title">What to Do</div>
+                        <ul>
+                            <li>Pick 2–3 real projects/decisions to be the vehicle for growth</li>
+                            <li>Agree cadence (see Cadence section) and communication channel</li>
+                            <li>Define what independence looks like at the next milestone</li>
+                        </ul>
+                    </div>
+                    <div class="stage-box">
+                        <div class="stage-box-title">Output</div>
+                        <p>A lightweight Individual Development Plan (template below) — not HR paperwork, a working document you both actually revisit.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card amber">
+                <div class="stage-name">3. Deliver — Work the Real Cases</div>
+                <div class="stage-tagline">"Judgement is built in the room where the decision is actually being made"</div>
+                <p>This is the bulk of the relationship: reviewing their actual designs and decisions, asking questions rather than supplying answers, and progressively stepping back from decisions they've already shown competence on. Your intervention should shrink over time, on purpose.</p>
+                <div class="stage-grid">
+                    <div class="stage-box">
+                        <div class="stage-box-title">What to Do</div>
+                        <ul>
+                            <li>Review their ADRs/designs before, not instead of, them presenting</li>
+                            <li>Use Socratic questioning (see Skills section) over direct answers</li>
+                            <li>Let them fail safely on low-stakes decisions</li>
+                        </ul>
+                    </div>
+                    <div class="stage-box">
+                        <div class="stage-box-title">Output</div>
+                        <p>A running log of decisions they owned end-to-end, and notes on where they needed support vs. where they didn't.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage-card green">
+                <div class="stage-name">4. Improve — Review & Recalibrate</div>
+                <div class="stage-tagline">"What got them here won't automatically get them further"</div>
+                <p>Every quarter, step back from the day-to-day and explicitly review progress against the development plan. Recalibrate goals, retire priorities that are now solid, and add new stretch areas. This is also the point to honestly assess whether the mentoring relationship itself needs to change shape — less frequent, more peer-like, or concluded.</p>
+                <div class="stage-grid">
+                    <div class="stage-box">
+                        <div class="stage-box-title">What to Do</div>
+                        <ul>
+                            <li>Revisit the baseline self-assessment — re-score together</li>
+                            <li>Name what's now "solid" vs. still developing</li>
+                            <li>Update the plan; loop back to Design stage</li>
+                        </ul>
+                    </div>
+                    <div class="stage-box">
+                        <div class="stage-box-title">Output</div>
+                        <p>An updated development plan, and — eventually — a documented "graduation" point where formal mentoring ends.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip">
+                <div class="tip-title">💡 The Cycle Compresses Over Time</div>
+                In month one, this cycle might take four weeks to complete once. By month nine, you might cycle through Discover→Improve in a single 45-minute session because the baseline is already well understood. That compression is itself a sign of progress worth naming to your mentee.
+            </div>
+        </div>
+
+        <!-- ══════════════════ CADENCE & RITUALS ══════════════════ -->
+        <div class="section" data-category="cadence">
+            <h2 class="section-title">Cadence & Rituals</h2>
+
+            <div class="card">
+                <div class="card-title">Recommended Meeting Rhythm</div>
+                <table>
+                    <thead><tr><th>Ritual</th><th>Frequency</th><th>Length</th><th>Purpose</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>1:1 Mentoring Session</strong></td><td>Weekly or bi-weekly</td><td>30–45 min</td><td>Review live decisions, unblock, coach in the moment</td></tr>
+                        <tr><td><strong>Design/ADR Review</strong></td><td>As needed (per decision)</td><td>20–30 min</td><td>Walk through a specific artifact before it ships</td></tr>
+                        <tr><td><strong>Quarterly Recalibration</strong></td><td>Every 3 months</td><td>60 min</td><td>Run the full Improve stage — revisit the development plan</td></tr>
+                        <tr><td><strong>Shadow / Reverse-Shadow</strong></td><td>Monthly</td><td>Varies</td><td>They shadow you in a stakeholder meeting; later, you shadow them</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Structuring the Weekly 1:1</div>
+                <p>A simple four-part structure keeps these sessions from turning into unstructured status updates:</p>
+                <ol>
+                    <li><strong>Open (5 min):</strong> "What's the one decision or problem you want to spend our time on today?" — let them set the agenda.</li>
+                    <li><strong>Explore (20 min):</strong> Work through it using questions, not answers (see Socratic Question Bank below).</li>
+                    <li><strong>Zoom out (10 min):</strong> Connect the specific problem back to the development plan — what does this reveal about a broader pattern?</li>
+                    <li><strong>Close (5 min):</strong> One concrete thing they'll try before next time; one thing you'll do (e.g. introduce them to a stakeholder).</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Shadow / Reverse-Shadow Rotation</div>
+                <p>Early on, they shadow you in high-stakes conversations (steering committees, architecture review boards) purely to observe how influence and framing work in the room. As they progress, invert it: you shadow them running the same kind of meeting, saying nothing unless asked, and debrief afterward. The switch from shadow to reverse-shadow is itself a strong, visible marker of progress for both of you.</p>
+            </div>
+        </div>
+
+        <!-- ══════════════════ SKILLS TO BUILD ══════════════════ -->
+        <div class="section" data-category="skills">
+            <h2 class="section-title">Core Skills to Deliberately Build</h2>
+
+            <div class="card">
+                <div class="card-title">Technical Judgement</div>
+                <ul>
+                    <li><strong>Trade-off articulation:</strong> Can they name what they're giving up, not just what they're gaining, in a decision?</li>
+                    <li><strong>Pattern matching with context:</strong> Do they reach for a pattern because it fits, or because it's familiar?</li>
+                    <li><strong>Right-sizing:</strong> Do they over-engineer low-stakes decisions and under-invest in high-stakes ones?</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Socratic Question Bank — Use Instead of Giving Answers</div>
+                <p>The single highest-leverage mentoring habit is replacing "here's what I'd do" with a question that leads them to discover it themselves. Some reliable prompts:</p>
+                <ul>
+                    <li>"What would have to be true for this approach to fail?"</li>
+                    <li>"Who disagrees with this, and what's their strongest argument?"</li>
+                    <li>"If you had to defend this to someone senior in one sentence, what would it be?"</li>
+                    <li>"What's the cheapest way to find out if this assumption is wrong?"</li>
+                    <li>"What would you do differently if this had to last five years instead of one?"</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Communication & Influence</div>
+                <ul>
+                    <li><strong>Audience translation:</strong> Can they explain the same decision differently to an engineer, a CFO, and a risk officer?</li>
+                    <li><strong>Written clarity:</strong> Review their ADRs/documents for whether a busy stakeholder could understand the decision in 60 seconds.</li>
+                    <li><strong>Disagreeing well:</strong> Coach them on pushing back on a senior stakeholder's assumption without it reading as insubordination.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Professional Identity & Ownership</div>
+                <ul>
+                    <li><strong>Decision ownership:</strong> Do they say "I recommend" or do they hedge everything back to "well, what do you think?"</li>
+                    <li><strong>Comfort with ambiguity:</strong> Can they propose a direction with incomplete information, and revise it publicly when new information arrives?</li>
+                    <li><strong>Asking for help well:</strong> Do they come to you with a framed problem and an initial hypothesis, or an unprocessed dump of confusion?</li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                <div class="tip-title">💡 Watch the Ratio of Your Words to Theirs</div>
+                In a healthy mentoring session, you should be talking noticeably less than they are — mostly asking, occasionally reframing, rarely prescribing. If you notice yourself doing most of the talking in a session, that's usually a sign you've slipped from mentoring into just doing the work for them.
+            </div>
+        </div>
+
+        <!-- ══════════════════ TEMPLATES ══════════════════ -->
+        <div class="section" data-category="templates">
+            <h2 class="section-title">Templates & Working Documents</h2>
+
+            <div class="card">
+                <div class="card-title">Individual Development Plan (One-Pager)</div>
+                <div class="command">## Development Plan — [Mentee Name]<br>Baseline date: [date]<br><br>### Current Level<br>- Technical: [summary]<br>- Communication: [summary]<br>- Identity/Ownership: [summary]<br><br>### Top 3 Priorities This Quarter<br>1. [priority] — vehicle: [real project/decision]<br>2. [priority] — vehicle: [real project/decision]<br>3. [priority] — vehicle: [real project/decision]<br><br>### Cadence<br>- 1:1: [weekly/bi-weekly], [day/time]<br>- Review checkpoint: [date]<br><br>### What "Progress" Looks Like by Next Review<br>- [observable behaviour, not just knowledge]</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Design/ADR Review Checklist</div>
+                <p>Use this when reviewing a mentee's Architecture Decision Record before it ships — questions, not corrections:</p>
+                <ul>
+                    <li>Is the problem statement something a newcomer would understand in 30 seconds?</li>
+                    <li>Are at least two alternatives genuinely represented, not strawmanned?</li>
+                    <li>Does the "consequences" section admit real trade-offs, or only upside?</li>
+                    <li>Would this decision survive being questioned by the most skeptical stakeholder in the room?</li>
+                    <li>Is there a clear owner and a clear trigger for revisiting the decision later?</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Quarterly Recalibration Agenda</div>
+                <div class="command">1. Re-score self-assessment (technical / comms / identity) — compare to baseline<br>2. Name 1-2 things that moved from "developing" to "solid"<br>3. Name 1-2 new stretch priorities for next quarter<br>4. Check: does the mentoring cadence itself still fit, or should it change?<br>5. Agree next quarter's vehicle projects</div>
+            </div>
+
+            <div class="tip">
+                <div class="tip-title">💡 Keep Every Template to One Page</div>
+                The moment a mentoring template needs a second page, it stops getting filled in honestly and starts getting filled in performatively. Ruthlessly cut anything that doesn't change a decision either of you will make.
+            </div>
+        </div>
+
+        <!-- ══════════════════ PITFALLS ══════════════════ -->
+        <div class="section" data-category="pitfalls">
+            <h2 class="section-title">Common Pitfalls</h2>
+
+            <div class="tip">
+                <div class="tip-title">❌ The Five Mistakes That Undermine Mentoring</div>
+                <ul>
+                    <li><strong>Solving instead of coaching:</strong> Giving the answer under time pressure feels efficient but quietly teaches the mentee to stop trying before they've struggled — struggle is where the judgement forms.</li>
+                    <li><strong>No real vehicle for growth:</strong> Development priorities that live only in a document, disconnected from actual work in flight, rarely translate into changed behaviour.</li>
+                    <li><strong>Feedback only at review time:</strong> Saving all observations for a quarterly review means the mentee can't course-correct in the moment when it matters most.</li>
+                    <li><strong>Never explicitly stepping back:</strong> If you never name "I'm intentionally not weighing in on this one," the mentee can't tell the difference between your silence and your absence.</li>
+                    <li><strong>No defined end point:</strong> Mentoring without a graduation criterion tends to drift indefinitely, which can quietly signal to the mentee that they're not yet trusted — even once they are.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Signs the Mentoring Relationship Should Evolve</div>
+                <ul>
+                    <li>They increasingly answer their own questions before you respond</li>
+                    <li>Your review of their ADRs finds fewer substantive changes each cycle</li>
+                    <li>They start pushing back on your suggestions with well-reasoned counterarguments</li>
+                    <li>Stakeholders start going to them directly instead of routing through you</li>
+                </ul>
+                <p style="margin-top:10px;">When you see two or more of these consistently, it's time to run an Improve-stage conversation explicitly about reducing cadence or shifting to a peer relationship — don't wait for it to happen by attrition.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Further Reading</div>
+                <ul>
+                    <li><a href="https://hbr.org/topic/subject/mentoring" target="_blank">Harvard Business Review — Mentoring</a></li>
+                    <li><a href="https://www.mindtools.com/az4wxv7/the-grow-model-of-coaching-and-mentoring" target="_blank">The GROW Model of Coaching and Mentoring</a></li>
+                    <li><a href="https://adr.github.io/" target="_blank">Architecture Decision Records (ADR) — reference</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="no-results" id="noResults" style="display:none;">
+            <p>No results found. Try a different search term or filter.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-title">Ideas to Life</div>
+            <div class="footer-subtitle">Published by Alexandre Franco · <a href="https://ideas-to-life.ai" target="_blank">ideas-to-life.ai</a></div>
+            <div class="footer-tagline">
+                Turning ideas into consumer experiences with Generative AI.<br>
+                — Built with transparency. Shipped with intent.
+            </div>
+            <div class="footer-links">
+                <span>© 2026 Ideas to Life. All rights reserved.</span>
+                <span>·</span>
+                <a href="#" target="_blank">RSS</a>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+const searchBox = document.getElementById('searchBox');
+const sections = document.querySelectorAll('.section');
+const filterButtons = document.querySelectorAll('.filter-btn');
+const noResults = document.getElementById('noResults');
+let currentFilter = 'all';
+
+searchBox.addEventListener('input', e => filterContent(e.target.value.toLowerCase(), currentFilter));
+
+filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        filterContent(searchBox.value.toLowerCase(), currentFilter);
+    });
+});
+
+function filterContent(searchTerm, filter) {
+    let visibleCount = 0;
+
+    sections.forEach(section => {
+        const category = section.dataset.category;
+        const matchesFilter = filter === 'all' || category === filter;
+        let matchesSearch = searchTerm === '';
+
+        section.querySelectorAll('.card, .tip, .stage-card').forEach(el => { el.style.display = 'block'; });
+
+        if (searchTerm !== '') {
+            const sectionTitle = section.querySelector('.section-title').textContent.toLowerCase();
+            if (sectionTitle.includes(searchTerm)) matchesSearch = true;
+
+            section.querySelectorAll('.card, .tip, .stage-card').forEach(el => {
+                if (el.textContent.toLowerCase().includes(searchTerm)) {
+                    el.style.display = 'block';
+                    matchesSearch = true;
+                } else {
+                    el.style.display = 'none';
+                }
+            });
+        }
+
+        if (matchesSearch && matchesFilter) {
+            section.classList.remove('hidden');
+            visibleCount++;
+            if (searchTerm !== '') highlightCards(section, searchTerm);
+            else resetHighlights(section);
+        } else {
+            section.classList.add('hidden');
+        }
+    });
+
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+}
+
+function highlightCards(section, term) {
+    section.querySelectorAll('.card, .tip').forEach(card => {
+        const title = card.querySelector('.card-title, .tip-title');
+        if (title && title.textContent.toLowerCase().includes(term)) {
+            card.style.borderLeftColor = '#ffc107';
+            card.style.background = '#fff9e6';
+        }
+    });
+    section.querySelectorAll('.stage-card').forEach(card => {
+        const name = card.querySelector('.stage-name');
+        if (name && name.textContent.toLowerCase().includes(term)) {
+            card.style.outline = '3px solid #ffc107';
+        }
+    });
+}
+
+function resetHighlights(section) {
+    section.querySelectorAll('.card').forEach(c => { c.style.borderLeftColor = '#667eea'; c.style.background = '#f8f9fa'; });
+    section.querySelectorAll('.tip').forEach(t => { t.style.borderLeftColor = '#ffc107'; t.style.background = '#fff3cd'; });
+    section.querySelectorAll('.stage-card').forEach(c => { c.style.outline = 'none'; });
+}
+</script>
+</body>
+</html>

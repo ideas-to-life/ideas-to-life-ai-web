@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI &amp; MLOps Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d3561 0%, #1a1f3a 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .provenance {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            margin-bottom: 15px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .search-section {
+            padding: 30px 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2d3561;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #2d3561;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .command {
+            background: #2d3561;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background: #fff59d;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        footer {
+            background: #000000;
+            color: #808080;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            color: #808080;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            color: #808080;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #808080;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .provenance {
+                font-size: 0.7rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .search-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="provenance">An Ideas to Life experiment</div>
+            <h1>🧠 AI &amp; MLOps Cheat Sheet</h1>
+            <p class="subtitle">Your quick reference guide from machine learning to agentic AI</p>
+        </header>
+
+        <div class="search-section">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search commands, tips, or workflows...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="getting-started">Getting Started</button>
+                <button class="filter-btn" data-filter="concepts">Core Concepts</button>
+                <button class="filter-btn" data-filter="commands">Tools &amp; Commands</button>
+                <button class="filter-btn" data-filter="workflows">Workflows</button>
+                <button class="filter-btn" data-filter="tips">Tips &amp; Gotchas</button>
+                <button class="filter-btn" data-filter="resources">Resources</button>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+
+            <!-- ============ GETTING STARTED ============ -->
+            <div class="section" data-category="getting-started">
+                <h2 class="section-title">Getting Started</h2>
+
+                <div class="tip">
+                    <div class="tip-title">🧭 60-Second Mental Model</div>
+                    <strong>AI</strong> is the umbrella. <strong>Machine Learning</strong> learns patterns from data. <strong>Deep Learning</strong> does it with neural networks. <strong>LLMs</strong> are very large language-focused neural networks, and <strong>Generative AI</strong> is the family of models that create new content.<br><br>
+                    <strong>NLP</strong> is the language-focused field that cuts across all of these. <strong>RAG</strong> and <strong>Agentic AI</strong> are patterns for building on top of LLMs. <strong>MLOps</strong> is the engineering practice that keeps all of it running in production.
+                </div>
+
+                <div class="card">
+                    <div class="card-title">The Landscape at a Glance</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Term</th>
+                                <th>What it is</th>
+                                <th>Example tools</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>AI</strong></td>
+                                <td>Systems that perform tasks associated with human intelligence</td>
+                                <td>Umbrella term for everything below</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Machine Learning</strong></td>
+                                <td>Models that learn patterns from data instead of hand-written rules</td>
+                                <td>scikit-learn, XGBoost, PyTorch, TensorFlow</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NLP</strong></td>
+                                <td>Teaching machines to process and understand human language</td>
+                                <td>spaCy, NLTK, Hugging Face Transformers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>LLM</strong></td>
+                                <td>Large transformer models trained on huge text corpora</td>
+                                <td>Claude, GPT, Gemini, Llama, Mistral</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Generative AI</strong></td>
+                                <td>Models that produce new text, images, audio, code, or video</td>
+                                <td>LLM APIs, Stable Diffusion, Midjourney</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RAG</strong></td>
+                                <td>Retrieve relevant documents at query time and give them to the LLM as context</td>
+                                <td>LangChain, LlamaIndex, Chroma, Pinecone, pgvector</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agentic AI</strong></td>
+                                <td>LLMs that use tools in a loop to pursue a goal</td>
+                                <td>LangGraph, CrewAI, AutoGen, MCP</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MLOps</strong></td>
+                                <td>Automating and monitoring the full ML lifecycle in production</td>
+                                <td>MLflow, Kubeflow, DVC, Airflow</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Which Approach Do I Need?</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>If you need to...</th>
+                                <th>Start with</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Predict a number or label from tabular data</td>
+                                <td>Classical ML (scikit-learn, XGBoost)</td>
+                            </tr>
+                            <tr>
+                                <td>Classify or extract entities from text at scale</td>
+                                <td>An NLP pipeline or small fine-tuned model (spaCy, Hugging Face)</td>
+                            </tr>
+                            <tr>
+                                <td>Answer questions about private or changing documents</td>
+                                <td>RAG</td>
+                            </tr>
+                            <tr>
+                                <td>Enforce a consistent style or output format</td>
+                                <td>Prompting first, then fine-tuning (LoRA)</td>
+                            </tr>
+                            <tr>
+                                <td>Run a multi-step task where the path is known in advance</td>
+                                <td>A workflow (prompt chaining, routing)</td>
+                            </tr>
+                            <tr>
+                                <td>Run a multi-step task where the path is not known in advance</td>
+                                <td>An agent with tools</td>
+                            </tr>
+                            <tr>
+                                <td>Retrain, deploy, and monitor models reliably</td>
+                                <td>MLOps pipelines and a model registry</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Minimal Python Setup</div>
+                    <p>A clean environment keeps ML dependencies from fighting each other:</p>
+                    <div class="command">python -m venv .venv</div>
+                    <div class="command">source .venv/bin/activate</div>
+                    <div class="command">pip install scikit-learn pandas mlflow</div>
+                    <p><strong>Platform note:</strong> on Windows activate with <code>.venv\Scripts\activate</code>. GPU training needs a CUDA-capable NVIDIA GPU, while Apple Silicon Macs use the Metal (MPS) backend in PyTorch.</p>
+                </div>
+            </div>
+
+            <!-- ============ CORE CONCEPTS ============ -->
+            <div class="section" data-category="concepts">
+                <h2 class="section-title">Core Concepts</h2>
+
+                <div class="card">
+                    <div class="card-title">Machine Learning: The Main Paradigms</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paradigm</th>
+                                <th>Learns from</th>
+                                <th>Typical tasks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Supervised</strong></td>
+                                <td>Labeled examples</td>
+                                <td>Classification, regression, fraud detection</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unsupervised</strong></td>
+                                <td>Unlabeled data</td>
+                                <td>Clustering, anomaly detection, dimensionality reduction</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Self-supervised</strong></td>
+                                <td>Labels derived from the data itself</td>
+                                <td>Pretraining language models (predict the next token)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reinforcement</strong></td>
+                                <td>Rewards from interacting with an environment</td>
+                                <td>Games, robotics, aligning LLMs to preferences</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Tools:</strong> scikit-learn (classical ML), XGBoost / LightGBM (gradient boosting), PyTorch and TensorFlow/Keras (deep learning).</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">NLP: Natural Language Processing</div>
+                    <p>The classic NLP task list still matters, even though LLMs now handle many of them with a single prompt:</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Tokenization:</strong> splitting text into units a model can process</li>
+                        <li><strong>Named entity recognition (NER):</strong> finding people, places, organizations, dates</li>
+                        <li><strong>Text classification:</strong> sentiment, topic, intent, spam</li>
+                        <li><strong>Summarization, translation, question answering</strong></li>
+                        <li><strong>Embeddings:</strong> turning text into vectors so similar meaning sits close together</li>
+                    </ul>
+                    <p><strong>Tools:</strong> spaCy (production pipelines), NLTK (teaching and research), Hugging Face Transformers (pretrained models).</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">LLM: Large Language Models</div>
+                    <p>Transformer-based models that predict the next token. The settings below shape every response:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Concept</th>
+                                <th>What it means</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Token</strong></td>
+                                <td>A chunk of text (word or word fragment) the model reads and writes. Cost and limits are counted in tokens.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Context window</strong></td>
+                                <td>The maximum tokens the model can consider at once (prompt plus response)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Temperature</strong></td>
+                                <td>Controls randomness. Lower is more deterministic, higher is more varied.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>System prompt</strong></td>
+                                <td>Standing instructions that set role, rules, and output format</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hallucination</strong></td>
+                                <td>Fluent but unsupported or false output. Grounding with retrieved sources reduces it.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Hosted models:</strong> Claude (Anthropic), GPT (OpenAI), Gemini (Google). <strong>Open-weight models:</strong> Llama, Mistral, run locally with Ollama or served with vLLM.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Generative AI</div>
+                    <p>Models that create new content rather than only classify or predict. Common modalities:</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Text and code:</strong> LLM APIs (Claude, GPT, Gemini)</li>
+                        <li><strong>Images:</strong> diffusion models such as Stable Diffusion, plus hosted tools like Midjourney</li>
+                        <li><strong>Audio and video:</strong> speech, music, and video generation services</li>
+                        <li><strong>Multimodal:</strong> a single model that accepts text, images, and documents together</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">The Adaptation Ladder: Prompting → RAG → Fine-Tuning</div>
+                    <p>Climb only as far as your evaluation results force you to.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Technique</th>
+                                <th>Best for</th>
+                                <th>Example tools</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Prompt engineering</strong></td>
+                                <td>General tasks, fast iteration, no training needed</td>
+                                <td>Any LLM API, prompt versioning in Git</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RAG</strong></td>
+                                <td>Injecting private, large, or frequently changing knowledge</td>
+                                <td>LangChain, LlamaIndex, Chroma, Pinecone</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fine-tuning</strong></td>
+                                <td>Style or voice transfer, strict output formats, specialized vocabulary, latency-sensitive prompts</td>
+                                <td>Hugging Face PEFT, TRL, bitsandbytes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>LoRA</strong> trains small low-rank update matrices instead of all weights. <strong>QLoRA</strong> adds 4-bit quantization of the base model so large models fit on modest GPUs.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">RAG: Retrieval-Augmented Generation</div>
+                    <p>RAG keeps knowledge outside the model and fetches it at query time. A production pipeline has these stages:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Stage</th>
+                                <th>What happens</th>
+                                <th>Example tools</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. Chunking</strong></td>
+                                <td>Split documents into retrievable units (recursive, structure-aware, or semantic)</td>
+                                <td>LangChain text splitters, LlamaIndex node parsers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. Embedding and indexing</strong></td>
+                                <td>Convert chunks to vectors and store them</td>
+                                <td>Chroma, Pinecone, Weaviate, Qdrant, Milvus, pgvector</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. Retrieval</strong></td>
+                                <td>Find candidates. Hybrid search combines vector similarity with keyword (BM25) search.</td>
+                                <td>Vector DB queries, Elasticsearch / OpenSearch</td>
+                            </tr>
+                            <tr>
+                                <td><strong>4. Reranking</strong></td>
+                                <td>Re-score over-retrieved candidates and keep the best few</td>
+                                <td>Cross-encoder rerankers, Cohere Rerank</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. Generation</strong></td>
+                                <td>The LLM answers using the retrieved context, ideally with citations</td>
+                                <td>Any LLM API</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. Evaluation</strong></td>
+                                <td>Measure retrieval and generation separately</td>
+                                <td>RAGAS and similar eval frameworks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Agentic AI</div>
+                    <p>Anthropic draws a useful line between two kinds of agentic systems:</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Workflows:</strong> LLMs and tools orchestrated through predefined code paths. Predictable and consistent.</li>
+                        <li><strong>Agents:</strong> the LLM directs its own process and tool use. Flexible, but with more cost, latency, and risk of compounding errors.</li>
+                    </ul>
+                    <p><strong>Common building blocks:</strong> a model, tools, memory, planning, and guardrails. Common workflow patterns include prompt chaining, routing, parallelization, orchestrator-workers, and evaluator-optimizer.</p>
+                    <p><strong>Frameworks:</strong> LangGraph, CrewAI, AutoGen, Google Agent Development Kit (ADK), plus vendor SDKs.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">MCP: Model Context Protocol</div>
+                    <p>An open standard, introduced by Anthropic, for connecting AI applications to tools and data in a consistent way.</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Host:</strong> the app running the model (for example a desktop assistant or IDE)</li>
+                        <li><strong>Client:</strong> the connector the host starts for each server</li>
+                        <li><strong>Server:</strong> exposes tools (functions), resources (data), and prompts (templates)</li>
+                    </ul>
+                    <p>MCP complements agent frameworks like LangGraph or CrewAI. The framework handles decisions, while MCP standardizes the tool plumbing.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">MLOps: Operating ML in Production</div>
+                    <p>MLOps applies DevOps ideas to ML and adds a third loop beyond CI and CD:</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>CI (continuous integration):</strong> test and package code, pipelines, and components</li>
+                        <li><strong>CD (continuous delivery):</strong> deploy pipelines and model services</li>
+                        <li><strong>CT (continuous training):</strong> automatically retrain models when data or performance changes</li>
+                    </ul>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Google maturity level</th>
+                                <th>Characteristics</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Level 0: Manual</strong></td>
+                                <td>Script-driven, hand-offs between data science and engineering, infrequent releases</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level 1: Pipeline automation</strong></td>
+                                <td>Automated training pipeline delivers continuous training and a prediction service</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level 2: CI/CD automation</strong></td>
+                                <td>The pipeline code itself is built, tested, and deployed automatically</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Microsoft describes a five-level model instead, from no MLOps up to fully automated operations. No universal standard exists, so adapt either one to your needs.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">LLMOps: MLOps for LLM Applications</div>
+                    <p>The same discipline, with different artifacts to manage:</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Prompt and config versioning</strong> alongside code</li>
+                        <li><strong>Evaluation sets</strong> that run on every change</li>
+                        <li><strong>Tracing and observability</strong> of every model and tool call</li>
+                        <li><strong>Guardrails, cost, and latency monitoring</strong></li>
+                    </ul>
+                    <p><strong>Tools:</strong> LangSmith, Langfuse, Arize Phoenix, Helicone.</p>
+                </div>
+            </div>
+
+            <!-- ============ TOOLS & COMMANDS ============ -->
+            <div class="section" data-category="commands">
+                <h2 class="section-title">Tools &amp; Commands</h2>
+
+                <div class="card">
+                    <div class="card-title">Tool Landscape by Layer</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Layer</th>
+                                <th>Examples</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Classical ML</strong></td>
+                                <td>scikit-learn, XGBoost, LightGBM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Deep learning</strong></td>
+                                <td>PyTorch, TensorFlow / Keras, JAX</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NLP</strong></td>
+                                <td>spaCy, NLTK, Hugging Face Transformers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Experiment tracking and registry</strong></td>
+                                <td>MLflow, Weights &amp; Biases, ClearML</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data and model versioning</strong></td>
+                                <td>DVC, lakeFS, Git LFS</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pipeline orchestration</strong></td>
+                                <td>Kubeflow Pipelines, Apache Airflow, Prefect, Dagster</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data and model validation</strong></td>
+                                <td>Great Expectations, Deepchecks, Evidently</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Model serving</strong></td>
+                                <td>BentoML, KServe, Seldon, vLLM, Ollama (local)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vector stores</strong></td>
+                                <td>Chroma, Pinecone, Weaviate, Qdrant, Milvus, pgvector</td>
+                            </tr>
+                            <tr>
+                                <td><strong>LLM app frameworks</strong></td>
+                                <td>LangChain, LlamaIndex, Haystack</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Agent frameworks</strong></td>
+                                <td>LangGraph, CrewAI, AutoGen, Google ADK</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Evaluation and observability</strong></td>
+                                <td>RAGAS, LangSmith, Langfuse, Arize Phoenix</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Managed Cloud Platforms</div>
+                    <p>Each major cloud bundles training, pipelines, registry, and serving:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cloud</th>
+                                <th>ML platform</th>
+                                <th>Notable pieces</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>AWS</strong></td>
+                                <td>Amazon SageMaker</td>
+                                <td>Training, pipelines, model registry, endpoints. Amazon Bedrock for hosted foundation models.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Azure</strong></td>
+                                <td>Azure Machine Learning</td>
+                                <td>Pipelines, registries, managed endpoints. Azure AI Search for retrieval.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Google Cloud</strong></td>
+                                <td>Vertex AI</td>
+                                <td>Vertex AI Pipelines, Model Registry, Cloud Build for CI/CD</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Classical ML: scikit-learn</div>
+                    <div class="command">pip install scikit-learn</div>
+                    <div class="command">python -c "from sklearn.datasets import load_iris; from sklearn.ensemble import RandomForestClassifier as R; X,y=load_iris(return_X_y=True); print(R().fit(X,y).score(X,y))"</div>
+                    <p>That score is on training data, so use <code>train_test_split</code> for real evaluation.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">MLOps: Tracking, Versioning, Pipelines</div>
+                    <p><strong>MLflow</strong> (experiment tracking and model registry):</p>
+                    <div class="command">pip install mlflow</div>
+                    <div class="command">mlflow ui</div>
+                    <p><strong>DVC</strong> (data and pipeline versioning on top of Git):</p>
+                    <div class="command">pip install dvc</div>
+                    <div class="command">dvc init</div>
+                    <div class="command">dvc add data/train.csv</div>
+                    <div class="command">dvc repro</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">NLP: spaCy and Hugging Face</div>
+                    <div class="command">pip install spacy &amp;&amp; python -m spacy download en_core_web_sm</div>
+                    <div class="command">pip install transformers torch</div>
+                    <div class="command">python -c "from transformers import pipeline; print(pipeline('sentiment-analysis')('This cheat sheet is useful'))"</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">LLMs: Local Models and APIs</div>
+                    <p><strong>Ollama</strong> (run open-weight models locally on macOS, Windows, or Linux):</p>
+                    <div class="command">ollama pull llama3</div>
+                    <div class="command">ollama run llama3</div>
+                    <p><strong>vLLM</strong> (high-throughput serving, typically on a GPU server):</p>
+                    <div class="command">pip install vllm</div>
+                    <div class="command">vllm serve &lt;model-name&gt;</div>
+                    <p><strong>Hosted API SDK</strong> (example: Anthropic):</p>
+                    <div class="command">pip install anthropic</div>
+                    <p>Set your key in an environment variable such as <code>ANTHROPIC_API_KEY</code> rather than in code.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Fine-Tuning: PEFT, LoRA, QLoRA</div>
+                    <div class="command">pip install transformers peft bitsandbytes trl</div>
+                    <p>The usual path: load a base model (quantized for QLoRA), attach a LoRA config with PEFT, train with TRL's supervised fine-tuning trainer, then merge or serve the adapter. Hugging Face's free LLM course labs run on Colab GPUs for small models.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">RAG: Frameworks, Vector Stores, Evaluation</div>
+                    <div class="command">pip install langchain chromadb</div>
+                    <div class="command">pip install llama-index</div>
+                    <div class="command">pip install ragas</div>
+                    <p>RAGAS-style evaluation scores items like faithfulness, answer relevancy, context precision, and context recall.</p>
+                    <p><strong>Already on Postgres?</strong> pgvector avoids operating a separate vector database.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Agents and MCP</div>
+                    <div class="command">pip install langgraph</div>
+                    <div class="command">pip install crewai</div>
+                    <div class="command">pip install mcp</div>
+                    <p>Anthropic suggests starting with direct LLM API calls, since many patterns need only a few lines of code, and adding a framework only when it earns its place.</p>
+                </div>
+            </div>
+
+            <!-- ============ WORKFLOWS ============ -->
+            <div class="section" data-category="workflows">
+                <h2 class="section-title">Common Workflows</h2>
+
+                <div class="card">
+                    <div class="card-title">Workflow 1: The ML Lifecycle (MLOps)</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>1. Frame the problem:</strong> define the target, the metric, and the cost of errors</li>
+                        <li><strong>2. Prepare data:</strong> validate, split, and version it (Great Expectations, DVC)</li>
+                        <li><strong>3. Experiment:</strong> train and compare models, logging runs (MLflow, Weights &amp; Biases)</li>
+                        <li><strong>4. Package as a pipeline:</strong> make training reproducible and modular (Kubeflow, Airflow, Prefect)</li>
+                        <li><strong>5. Register and deploy:</strong> promote a validated model through a registry to a serving endpoint</li>
+                        <li><strong>6. Monitor:</strong> track data drift, prediction quality, and latency (Evidently)</li>
+                        <li><strong>7. Retrain:</strong> trigger on schedule, new data, or degraded performance</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Workflow 2: Build a RAG System the Safe Way</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>1. Build an evaluation set first:</strong> real questions with expected answers or source passages</li>
+                        <li><strong>2. Start simple:</strong> structure-aware chunking, dense retrieval, top-5 results</li>
+                        <li><strong>3. Measure:</strong> score retrieval and generation separately</li>
+                        <li><strong>4. Add hybrid retrieval:</strong> combine vector and BM25 keyword search</li>
+                        <li><strong>5. Add reranking:</strong> over-retrieve candidates, rerank, pass the top few to the LLM</li>
+                        <li><strong>6. Re-measure after every change</strong> so you know what actually helped</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Workflow 3: Choosing Prompting, RAG, or Fine-Tuning</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>1. Prompt first:</strong> write a clear system prompt and a handful of examples</li>
+                        <li><strong>2. Missing knowledge?</strong> Add RAG rather than fine-tuning. For injecting knowledge, RAG is usually the better fit.</li>
+                        <li><strong>3. Wrong style, format, or vocabulary at scale?</strong> Consider LoRA or QLoRA fine-tuning</li>
+                        <li><strong>4. Always keep an eval set</strong> so each step is justified by numbers</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Workflow 4: Build an Agent Without Over-Building</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>1. Try a single well-prompted LLM call</strong> with retrieval and tools if needed</li>
+                        <li><strong>2. Move to a workflow</strong> (chain, route, or parallelize) when steps are known</li>
+                        <li><strong>3. Use an agent</strong> only when the path cannot be hardcoded and progress can be verified (tests, tool results)</li>
+                        <li><strong>4. Design tools carefully:</strong> clear names, descriptions, and parameters, exposed directly or via MCP</li>
+                        <li><strong>5. Add guardrails:</strong> step limits, token or cost caps, and human approval for risky actions</li>
+                        <li><strong>6. Trace and evaluate</strong> full runs, not just final answers</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Workflow 5: Ship an LLM Feature (LLMOps Loop)</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>1. Version prompts and configs</strong> in Git</li>
+                        <li><strong>2. Run the eval set in CI</strong> on every prompt, model, or retrieval change</li>
+                        <li><strong>3. Deploy behind a gateway</strong> with logging, rate limits, and fallbacks</li>
+                        <li><strong>4. Trace production traffic</strong> (LangSmith, Langfuse, Arize Phoenix)</li>
+                        <li><strong>5. Feed failures back</strong> into the eval set</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ============ TIPS & GOTCHAS ============ -->
+            <div class="section" data-category="tips">
+                <h2 class="section-title">Tips &amp; Gotchas</h2>
+
+                <div class="tip">
+                    <div class="tip-title">⚠️ Most RAG Failures Are Retrieval Failures</div>
+                    The model can only be as good as the context you hand it. Naive RAG (fixed-size chunks, top-k cosine similarity, no evaluation) is the most common way first implementations go wrong. Hybrid retrieval and reranking are widely cited as the two highest-value upgrades.
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">⚠️ Evaluate Retrieval and Generation Separately</div>
+                    If retrieval is good but answers are wrong, the prompt or generation step is failing. If retrieval is poor, no prompt will save you. Measuring both together makes you tune the wrong stage.
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">⚠️ Fine-Tuning Without an Eval Set Is a Black Box</div>
+                    Build the evaluation first. Fine-tuning also risks catastrophic forgetting, and schema or role-format mistakes in training data are a common cause of poor results.
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">⚠️ Agents Trade Predictability for Flexibility</div>
+                    Autonomy adds latency, cost, and compounding errors. Choose the simplest pattern that passes your evaluation. Anthropic reports spending more effort optimizing tools than the overall prompt when building its coding agent for SWE-bench.
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Classic ML and MLOps Pitfalls</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Data leakage:</strong> information from the test set sneaking into training inflates scores</li>
+                        <li><strong>Training/serving skew:</strong> features computed differently offline and online</li>
+                        <li><strong>Data drift:</strong> models can decay in more ways than conventional software, because the real-world data profile changes</li>
+                        <li><strong>Notebook-only workflows:</strong> hard to reproduce and hand off. Move to modular, tested pipeline code.</li>
+                        <li><strong>Overbuilding maturity:</strong> adjust maturity-model advice to your team and risk, rather than following it blindly</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">LLM Application Pitfalls</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Prompt injection:</strong> treat retrieved text and tool output as untrusted input</li>
+                        <li><strong>Secrets:</strong> keep API keys in environment variables or a secrets manager, never in prompts or repos</li>
+                        <li><strong>Cost surprises:</strong> long contexts and agent loops multiply token usage, so set budgets</li>
+                        <li><strong>Re-embedding:</strong> changing your embedding model or chunking requires a reindex</li>
+                        <li><strong>Model drift:</strong> pin model versions and re-run evals before upgrading</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Choosing Vector Stores and Tools</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>pgvector:</strong> a good default when Postgres is already in production</li>
+                        <li><strong>Managed services (Pinecone, MongoDB Atlas):</strong> less operational work, more vendor dependence</li>
+                        <li><strong>Frameworks:</strong> start light. Many teams succeed with direct API calls plus a few libraries.</li>
+                        <li><strong>Match tools to your maturity level:</strong> orchestrated cloud services can be enough before a full Kubeflow-style stack</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ============ RESOURCES ============ -->
+            <div class="section" data-category="resources">
+                <h2 class="section-title">Links &amp; Resources</h2>
+
+                <div class="card">
+                    <div class="card-title">MLOps</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Google Cloud:</strong> <a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning" target="_blank">MLOps: Continuous delivery and automation pipelines in ML</a></li>
+                        <li><strong>MLflow docs:</strong> <a href="https://mlflow.org/docs/latest/" target="_blank">https://mlflow.org/docs/latest/</a></li>
+                        <li><strong>DVC docs:</strong> <a href="https://dvc.org/doc" target="_blank">https://dvc.org/doc</a></li>
+                        <li><strong>Kubeflow docs:</strong> <a href="https://www.kubeflow.org/docs/" target="_blank">https://www.kubeflow.org/docs/</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">ML, NLP, and LLMs</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>scikit-learn:</strong> <a href="https://scikit-learn.org" target="_blank">https://scikit-learn.org</a></li>
+                        <li><strong>spaCy:</strong> <a href="https://spacy.io" target="_blank">https://spacy.io</a></li>
+                        <li><strong>Hugging Face learning hub:</strong> <a href="https://huggingface.co/learn" target="_blank">https://huggingface.co/learn</a> (includes the LLM course covering PEFT, LoRA, QLoRA)</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">RAG</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>LangChain docs:</strong> <a href="https://python.langchain.com" target="_blank">https://python.langchain.com</a></li>
+                        <li><strong>LlamaIndex docs:</strong> <a href="https://docs.llamaindex.ai" target="_blank">https://docs.llamaindex.ai</a></li>
+                        <li><strong>RAGAS docs:</strong> <a href="https://docs.ragas.io" target="_blank">https://docs.ragas.io</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Agentic AI and MCP</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Anthropic:</strong> <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank">Building effective agents</a></li>
+                        <li><strong>Model Context Protocol:</strong> <a href="https://modelcontextprotocol.io" target="_blank">https://modelcontextprotocol.io</a></li>
+                        <li><strong>LangGraph docs:</strong> <a href="https://langchain-ai.github.io/langgraph/" target="_blank">https://langchain-ai.github.io/langgraph/</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>No results found. Try a different search term or filter.</p>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-title">Ideas to Life</div>
+                <div class="footer-subtitle">Published by Alexandre Franco · <a href="https://ideas-to-life.ai" target="_blank">ideas-to-life.ai</a></div>
+                <div class="footer-tagline">
+                    Turning ideas into consumer experiences with Generative AI.<br>
+                    — Built with transparency. Shipped with intent.
+                </div>
+                <div class="footer-links">
+                    <span>© 2026 Ideas to Life. All rights reserved.</span>
+                    <span>·</span>
+                    <a href="#" target="_blank">RSS</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const searchBox = document.getElementById('searchBox');
+        const content = document.getElementById('content');
+        const sections = document.querySelectorAll('.section');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+
+        let currentFilter = 'all';
+
+        // Search functionality
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filterContent(searchTerm, currentFilter);
+        });
+
+        // Filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                currentFilter = button.dataset.filter;
+                filterContent(searchBox.value.toLowerCase(), currentFilter);
+            });
+        });
+
+        function filterContent(searchTerm, filter) {
+            let visibleCount = 0;
+
+            sections.forEach(section => {
+                const category = section.dataset.category;
+                
+                // Check if category matches the filter
+                const matchesFilter = filter === 'all' || category === filter;
+                
+                // For search, check both section title and individual cards
+                let matchesSearch = searchTerm === '';
+                let hasMatchingCards = false;
+                
+                if (searchTerm !== '') {
+                    const sectionTitle = section.querySelector('.section-title').textContent.toLowerCase();
+                    const cards = section.querySelectorAll('.card, .tip');
+                    
+                    // Check section title
+                    if (sectionTitle.includes(searchTerm)) {
+                        matchesSearch = true;
+                    }
+                    
+                    // Check individual cards and hide/show them
+                    cards.forEach(card => {
+                        const cardText = card.textContent.toLowerCase();
+                        if (cardText.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            matchesSearch = true;
+                            hasMatchingCards = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                } else {
+                    // Show all cards when no search term
+                    const cards = section.querySelectorAll('.card, .tip');
+                    cards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                }
+
+                if (matchesSearch && matchesFilter) {
+                    section.classList.remove('hidden');
+                    visibleCount++;
+                    
+                    // Highlight search term
+                    if (searchTerm !== '') {
+                        highlightText(section, searchTerm);
+                    } else {
+                        removeHighlights(section);
+                    }
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function highlightText(element, searchTerm) {
+            const cards = element.querySelectorAll('.card, .tip');
+            cards.forEach(card => {
+                const cardTitle = card.querySelector('.card-title, .tip-title');
+                if (cardTitle) {
+                    const text = cardTitle.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        card.style.borderLeftColor = '#ffc107';
+                        card.style.background = '#fff9e6';
+                    }
+                }
+            });
+        }
+
+        function removeHighlights(element) {
+            const cards = element.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.style.borderLeftColor = '#667eea';
+                card.style.background = '#f8f9fa';
+            });
+            const tips = element.querySelectorAll('.tip');
+            tips.forEach(tip => {
+                tip.style.borderLeftColor = '#ffc107';
+                tip.style.background = '#fff3cd';
+            });
+        }
+
+        // Add copy functionality to code blocks
+        document.querySelectorAll('.command').forEach(cmd => {
+            cmd.style.cursor = 'pointer';
+            cmd.title = 'Click to copy';
+            cmd.addEventListener('click', () => {
+                const text = cmd.textContent.replace(/\s+/g, ' ').trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = cmd.style.background;
+                    cmd.style.background = '#4caf50';
+                    setTimeout(() => {
+                        cmd.style.background = original;
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Cloud Platform Architecture Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d3561 0%, #1a1f3a 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .provenance {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            margin-bottom: 15px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .search-section {
+            padding: 30px 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2d3561;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #2d3561;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .command {
+            background: #2d3561;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background: #fff59d;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        footer {
+            background: #000000;
+            color: #808080;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            color: #808080;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            color: #808080;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #808080;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .provenance {
+                font-size: 0.7rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .search-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="provenance">An Ideas to Life experiment</div>
+            <h1>☁️ AWS Cloud Platform Cheat Sheet</h1>
+            <p class="subtitle">Your quick reference guide for landing zones, platform services, multi-cloud and cloud security patterns</p>
+        </header>
+
+        <div class="search-section">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search controls, services, patterns, or workflows...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="getting-started">Getting Started</button>
+                <button class="filter-btn" data-filter="concepts">Core Concepts</button>
+                <button class="filter-btn" data-filter="commands">Commands</button>
+                <button class="filter-btn" data-filter="workflows">Workflows</button>
+                <button class="filter-btn" data-filter="tips">Tips &amp; Gotchas</button>
+                <button class="filter-btn" data-filter="links">Links</button>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+            <div class="section" data-category="getting-started">
+                <h2 class="section-title">Getting Started</h2>
+
+                <div class="tip">
+                    <div class="tip-title">🧭 Landing Zone in 7 Moves</div>
+                    <strong>1. Frame:</strong> agree OU structure, home Region and governed Regions<br>
+                    <strong>2. Launch:</strong> set up the Control Tower landing zone (one per organization)<br>
+                    <strong>3. Identity:</strong> connect IAM Identity Center to your corporate IdP<br>
+                    <strong>4. Baseline:</strong> apply mandatory + strongly recommended controls per OU<br>
+                    <strong>5. Security:</strong> delegate GuardDuty, Security Hub, Config etc. to a security tooling account<br>
+                    <strong>6. Network:</strong> stand up a hub (Transit Gateway + inspection/egress VPC)<br>
+                    <strong>7. Vend:</strong> provision workload accounts through Account Factory<br><br>
+                    Order matters: identity, logging and guardrails land before the first workload does.
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Landing Zone · What It Is</div>
+                    <p>A landing zone is a well-architected, multi-account AWS environment that is scalable and secure. It includes the foundational services you create <em>before</em> deploying workloads: account structure, identity and federated access, logging and guardrails. AWS Control Tower automates most of that setup using AWS best practices, and you can still design the structure yourself and document it in a landing zone design document.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Which AWS Guidance Answers Which Question</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Start with</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Is this workload well designed?</td>
+                                <td>Well-Architected Framework + Well-Architected Tool</td>
+                            </tr>
+                            <tr>
+                                <td>How do I structure accounts and OUs?</td>
+                                <td>AWS multi-account strategy guidance</td>
+                            </tr>
+                            <tr>
+                                <td>How do I stand up and govern the environment?</td>
+                                <td>AWS Control Tower (landing zone, controls, Account Factory)</td>
+                            </tr>
+                            <tr>
+                                <td>What goes in the design document?</td>
+                                <td>Prescriptive Guidance: <em>Designing an AWS Control Tower landing zone</em></td>
+                            </tr>
+                            <tr>
+                                <td>Where do security services live, and who administers them?</td>
+                                <td>AWS Security Reference Architecture (SRA)</td>
+                            </tr>
+                            <tr>
+                                <td>How do I keep data inside my organization?</td>
+                                <td>Data perimeter guidance (SCPs, RCPs, VPC endpoint policies)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Starter Account Map</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Account</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Management</strong></td>
+                                <td>Hosts AWS Organizations: creates accounts, applies policies. Keep workloads out of it.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Log Archive</strong></td>
+                                <td>Central, protected store for CloudTrail and Config logs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Audit / Security Tooling</strong></td>
+                                <td>Control Tower's audit account; the SRA's Security Tooling account does the same job as delegated administrator for security services</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Network hub</strong></td>
+                                <td>Transit Gateway, inspection and egress VPCs, shared network services</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shared services</strong></td>
+                                <td>Common tooling such as CI/CD and artifact repositories</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Workload (prod / non-prod)</strong></td>
+                                <td>Application accounts grouped in OUs by risk and control needs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sandbox</strong></td>
+                                <td>Experimentation under lighter (but still guard-railed) controls</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">A simpler flat OU structure also works and still aligns with AWS multi-account guidance. Start flat, add OUs as control needs diverge.</p>
+                </div>
+            </div>
+
+            <div class="section" data-category="concepts">
+                <h2 class="section-title">Essentials / Core Concepts</h2>
+
+                <div class="card">
+                    <div class="card-title">Governance · The Six Well-Architected Pillars</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pillar</th>
+                                <th>The question it asks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Operational Excellence</strong></td>
+                                <td>Can you run, observe and improve this, ideally with everything as code?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Security</strong></td>
+                                <td>Are data, identities and systems protected, with a practiced incident response?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reliability</strong></td>
+                                <td>Does it keep working under expected conditions and recover from failure?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance Efficiency</strong></td>
+                                <td>Are you using the right resources and adapting as needs change?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cost Optimization</strong></td>
+                                <td>Are you delivering business value at the lowest sensible cost?</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sustainability</strong></td>
+                                <td>Are you minimizing the environmental impact of what you run?</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">Choices in one pillar affect the others. Governance is largely the discipline of making those trade-offs visible and deliberate.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Landing Zone · Multi-Account and OU Basics</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Accounts are grouped into <strong>OUs</strong> for governance; controls attach to an OU and affect every account inside it</li>
+                        <li>An organization can have <strong>one</strong> Control Tower landing zone</li>
+                        <li>Use multiple OUs; a flat structure is acceptable and scales well</li>
+                        <li>Control Tower integrates with IAM Identity Center for users, roles and multi-account access</li>
+                        <li><strong>Account Factory</strong> provisions new accounts; Account Factory for Terraform (AFT) and Account Factory Customizations extend it</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Governance · Control Types</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Behavior</th>
+                                <th>Implemented with</th>
+                                <th>Acts</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Preventive</strong></td>
+                                <td>SCPs, RCPs, declarative policies</td>
+                                <td>Blocks the action; denial is logged in CloudTrail</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Detective</strong></td>
+                                <td>AWS Config rules</td>
+                                <td>Flags non-compliance after the fact</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Proactive</strong></td>
+                                <td>CloudFormation hooks</td>
+                                <td>Blocks non-compliant resources <em>before</em> provisioning (PASS / FAIL / SKIP)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;"><strong>Guidance</strong> is a separate axis: <em>mandatory</em> (always on, can't be changed), <em>strongly recommended</em> and <em>elective</em>. Guidance is independent of behavior.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Security · SCP vs RCP</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>SCP</th>
+                                <th>RCP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Centers on</strong></td>
+                                <td>Principals (identities) in your accounts</td>
+                                <td>Resources in your accounts</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Effect</strong></td>
+                                <td>Permission ceiling; grants nothing</td>
+                                <td>Permission ceiling on resources; grants nothing</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Typical use</strong></td>
+                                <td>Restrict Regions/services, protect guardrail resources, resource perimeter</td>
+                                <td>Identity perimeter, network perimeter, blocking external access to resources</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gaps</strong></td>
+                                <td>Don't apply to service-linked roles or AWS service principals; management account is exempt</td>
+                                <td>Limited service coverage; don't apply to AWS managed KMS keys; service-linked role calls aren't blocked</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">Effective permission = what identity/resource policies grant, intersected with what SCPs and RCPs allow, minus any explicit deny.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Security · Data Perimeter</div>
+                    <p>Always-on guardrails that limit data leakage if credentials or configuration go wrong.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Perimeter</th>
+                                <th>Principle</th>
+                                <th>Mainly enforced with</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Identity</strong></td>
+                                <td>Only trusted identities reach my resources</td>
+                                <td>RCPs, VPC endpoint policies</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Resource</strong></td>
+                                <td>My identities reach only trusted resources</td>
+                                <td>SCPs, VPC endpoint policies</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Network</strong></td>
+                                <td>Access comes only from expected networks</td>
+                                <td>SCPs and RCPs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">For services RCPs don't cover, use resource-based policies attached directly to the resource.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Security · Reference Architecture (SRA) Pattern</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Trusted access</strong> lets a service act across the organization (for example, an organization CloudTrail trail)</li>
+                        <li><strong>Delegated administrator</strong> registers a member account to run a service for the whole organization, keeping the management account lean</li>
+                        <li>SRA delegates security services to the <strong>Security Tooling</strong> account: GuardDuty, Security Hub CSPM, Config, Detective, Inspector, Macie, IAM Access Analyzer, Firewall Manager, Audit Manager, Systems Manager and IAM Identity Center</li>
+                        <li>Use the <em>same</em> delegated administrator for Security Hub CSPM, GuardDuty and Detective for smooth integration</li>
+                        <li>Enable Config in every member account; it is a prerequisite for Security Hub CSPM</li>
+                        <li><strong>SRA Verify</strong> checks an environment against the SRA checklist; the SRA examples repo deploys the pieces with CloudFormation</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Platform · Core Services Map</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Capability</th>
+                                <th>Services</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Account governance</strong></td>
+                                <td>Organizations, Control Tower, Account Factory</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Identity</strong></td>
+                                <td>IAM Identity Center (with external IdP), IAM roles</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Audit and logging</strong></td>
+                                <td>CloudTrail organization trail, Config, S3 log archive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Detection and posture</strong></td>
+                                <td>GuardDuty, Security Hub CSPM, Detective, Inspector, Macie, IAM Access Analyzer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Network</strong></td>
+                                <td>VPC, Transit Gateway, Network Firewall, VPC endpoints / PrivateLink</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Provisioning as code</strong></td>
+                                <td>CloudFormation (incl. hooks), Terraform (AFT), SRA examples repo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Edge and app protection</strong></td>
+                                <td>WAF, Shield, Certificate Manager</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Platform · Hub-and-Spoke Network</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Transit Gateway</strong> is the regional router connecting spoke VPCs, instead of a peering mesh</li>
+                        <li>An <strong>egress / inspection VPC</strong> holds the NAT gateways and, optionally, AWS Network Firewall</li>
+                        <li>Spokes send default routes to the Transit Gateway; separate route tables for spokes and the egress attachment keep segmentation under control</li>
+                        <li>Often cheaper than a NAT gateway in every spoke VPC, and gives stable egress IPs. Model your traffic before assuming it.</li>
+                        <li>S3 and DynamoDB gateway endpoints in each spoke keep that traffic off the hub</li>
+                        <li>Stateful cross-AZ inspection needs <strong>appliance mode</strong> (which has a trade-off)</li>
+                        <li>Transit Gateways are regional; peer them for multi-Region, and use VPN or Direct Connect for hybrid links</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Multi-Cloud · Strategy Before Architecture</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>"Multi-cloud" is a scenario, <strong>not a strategy</strong>; start from measurable business outcomes</li>
+                        <li>Keep one centralized cloud adoption strategy and decide the target cloud mix explicitly</li>
+                        <li>The constant across every mix is <strong>unified operations</strong>: visibility and control across everything you run</li>
+                        <li>Build the skills and processes before migrating workloads into a multi-cloud estate</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Multi-Cloud · Decision Areas</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Area</th>
+                                <th>Decision to make</th>
+                                <th>AWS-side anchor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Identity</strong></td>
+                                <td>One IdP, federated into every cloud</td>
+                                <td>IAM Identity Center + external IdP</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Governance</strong></td>
+                                <td>Shared control intent, cloud-native enforcement</td>
+                                <td>Control Tower controls, SCPs, RCPs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Networking</strong></td>
+                                <td>Where clouds interconnect and who inspects</td>
+                                <td>Transit Gateway, VPN / Direct Connect</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IaC</strong></td>
+                                <td>Common tool vs per-cloud native</td>
+                                <td>Terraform, Pulumi or Crossplane vs CloudFormation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data</strong></td>
+                                <td>Residency, movement, egress cost</td>
+                                <td>Data perimeter, VPC endpoints</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operations</strong></td>
+                                <td>Single pane of glass vs per-cloud tooling</td>
+                                <td>Security Hub, CloudTrail, Config aggregation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">The core tension: <strong>portability vs cloud-native depth</strong>. Every abstraction layer you add buys portability and costs access to native features.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Multi-Cloud · Rough Equivalents</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Concept</th>
+                                <th>AWS</th>
+                                <th>Azure</th>
+                                <th>Google Cloud</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hierarchy</strong></td>
+                                <td>Organizations / OUs / accounts</td>
+                                <td>Management groups / subscriptions</td>
+                                <td>Organization / folders / projects</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Guardrail policy</strong></td>
+                                <td>SCP, RCP</td>
+                                <td>Azure Policy</td>
+                                <td>Organization Policy</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Landing zone</strong></td>
+                                <td>Control Tower</td>
+                                <td>Azure landing zones</td>
+                                <td>Enterprise foundations blueprint</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Workforce identity</strong></td>
+                                <td>IAM Identity Center</td>
+                                <td>Microsoft Entra ID</td>
+                                <td>Cloud Identity / workforce identity federation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Network hub</strong></td>
+                                <td>Transit Gateway</td>
+                                <td>Virtual WAN / hub VNet</td>
+                                <td>Network Connectivity Center</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Security posture</strong></td>
+                                <td>Security Hub CSPM</td>
+                                <td>Defender for Cloud</td>
+                                <td>Security Command Center</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">Approximate mapping for orientation only. The services differ in important details, so verify before designing around a pairing.</p>
+                </div>
+            </div>
+
+            <div class="section" data-category="commands">
+                <h2 class="section-title">Commands &amp; Reference</h2>
+
+                <div class="card">
+                    <div class="card-title">Inspect the Organization</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Command</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>aws organizations describe-organization</code></td>
+                                <td>Org ID, management account, enabled features</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations list-roots</code></td>
+                                <td>Find the root ID (needed to enable policy types)</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations list-organizational-units-for-parent --parent-id r-xxxx</code></td>
+                                <td>OUs directly under the root or another OU</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations list-accounts-for-parent --parent-id ou-xxxx-xxxxxxxx</code></td>
+                                <td>Accounts inside an OU</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations list-policies --filter SERVICE_CONTROL_POLICY</code></td>
+                                <td>List the SCPs in the organization</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations list-policies-for-target --target-id ou-xxxx-xxxxxxxx --filter SERVICE_CONTROL_POLICY</code></td>
+                                <td>SCPs attached to a specific OU or account</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations list-delegated-administrators</code></td>
+                                <td>Who is delegated administrator, and for which services</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Policies &amp; Delegation</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Command</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>aws organizations enable-policy-type --root-id r-xxxx --policy-type RESOURCE_CONTROL_POLICY</code></td>
+                                <td>Turn on RCPs for the organization</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations create-policy --name DenyLeaveOrg --type SERVICE_CONTROL_POLICY --description "Block leaving the org" --content file://scp.json</code></td>
+                                <td>Create an SCP from a JSON file</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations attach-policy --policy-id p-xxxxxxxx --target-id ou-xxxx-xxxxxxxx</code></td>
+                                <td>Attach the policy to an OU (start with a test OU)</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws organizations enable-aws-service-access --service-principal guardduty.amazonaws.com</code></td>
+                                <td>Grant a service trusted access in the organization</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws guardduty enable-organization-admin-account --admin-account-id 111122223333</code></td>
+                                <td>Delegate GuardDuty administration (run in the management account)</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws securityhub enable-organization-admin-account --admin-account-id 111122223333</code></td>
+                                <td>Delegate Security Hub administration (run in the management account)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">Starter SCP for <code>scp.json</code> (click to copy):</p>
+                    <div class="command">{"Version":"2012-10-17","Statement":[{"Sid":"DenyLeaveOrg","Effect":"Deny","Action":"organizations:LeaveOrganization","Resource":"*"}]}</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Control Tower</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Command</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>aws controltower list-landing-zones</code></td>
+                                <td>Show the landing zone and its ARN</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws controltower list-enabled-controls --target-identifier &lt;ou-arn&gt;</code></td>
+                                <td>Controls currently enabled on an OU</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws controltower enable-control --control-identifier &lt;control-arn&gt; --target-identifier &lt;ou-arn&gt;</code></td>
+                                <td>Enable a control on an OU</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws controltower get-control-operation --operation-identifier &lt;id&gt;</code></td>
+                                <td>Check progress of an enable/disable operation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Identity &amp; Network Checks</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Command</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>aws configure sso</code></td>
+                                <td>Set up a CLI profile backed by IAM Identity Center</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws sso login --profile my-profile</code></td>
+                                <td>Start an SSO session for that profile</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws sts get-caller-identity</code></td>
+                                <td>Confirm which account and role you are in</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws ec2 describe-transit-gateways</code></td>
+                                <td>List Transit Gateways in the current Region</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws ec2 describe-transit-gateway-attachments</code></td>
+                                <td>See which VPCs, VPNs and peers are attached</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws ec2 search-transit-gateway-routes --transit-gateway-route-table-id tgw-rtb-xxxx --filters "Name=state,Values=active"</code></td>
+                                <td>Inspect active routes in a TGW route table</td>
+                            </tr>
+                            <tr>
+                                <td><code>aws wellarchitected list-workloads</code></td>
+                                <td>List workloads tracked in the Well-Architected Tool</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 10px;">Placeholders like <code>r-xxxx</code>, <code>ou-xxxx-xxxxxxxx</code> and <code>111122223333</code> are examples. Substitute your own IDs.</p>
+                </div>
+            </div>
+
+            <div class="section" data-category="workflows">
+                <h2 class="section-title">Common Workflows</h2>
+
+                <div class="card">
+                    <div class="card-title">Stand Up a Landing Zone</div>
+                    <ol style="margin: 10px 0 10px 20px;">
+                        <li>Sketch the OU structure and account map (flat is fine to start)</li>
+                        <li>Choose the home Region and the governed Regions</li>
+                        <li>Launch the Control Tower landing zone; confirm the shared accounts and OUs it creates</li>
+                        <li>Connect IAM Identity Center to your corporate identity provider</li>
+                        <li>Add custom OUs (for example Security, Sandbox, Workloads) and enable controls on them</li>
+                        <li>Record the decisions in a landing zone design document</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Vend a New Workload Account</div>
+                    <ol style="margin: 10px 0 10px 20px;">
+                        <li>Pick the target OU so the right controls apply automatically</li>
+                        <li>Provision through Account Factory (console, or Account Factory for Terraform for a pipeline-driven flow)</li>
+                        <li>Apply a customization blueprint for baseline resources (Account Factory Customizations)</li>
+                        <li>Confirm Config, CloudTrail and the security services cover the new account</li>
+                        <li>Attach the account to the network hub and hand over access via Identity Center</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Roll Out a Security Service Organization-Wide</div>
+                    <ol style="margin: 10px 0 10px 20px;">
+                        <li>Enable trusted access for the service from the management account</li>
+                        <li>Register the Security Tooling account as delegated administrator</li>
+                        <li>Turn on auto-enable so new member accounts are covered</li>
+                        <li>Enable Config everywhere first if Security Hub CSPM is involved</li>
+                        <li>Enable the standards you need (for example AWS Foundational Security Best Practices, CIS)</li>
+                        <li>Verify the result against the SRA checklist (SRA Verify automates this)</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Introduce an SCP or RCP Safely</div>
+                    <ol style="margin: 10px 0 10px 20px;">
+                        <li>Write the intent in plain language first ("no resources outside approved Regions")</li>
+                        <li>Draft the policy; start from AWS's data perimeter policy examples where they fit</li>
+                        <li>Attach to a test or Sandbox OU, not the root</li>
+                        <li>Exercise real workflows and watch CloudTrail for unexpected denies</li>
+                        <li>Carve out service principals and service-linked role traffic where the control needs it</li>
+                        <li>Widen OU by OU, tracking the percentage of accounts covered</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Build Hub-and-Spoke with Centralized Egress</div>
+                    <ol style="margin: 10px 0 10px 20px;">
+                        <li>Create the Transit Gateway in the network hub account and share it with the organization</li>
+                        <li>Create the egress/inspection VPC with NAT gateways per AZ and an internet gateway</li>
+                        <li>Create a spoke route table and an egress route table on the Transit Gateway</li>
+                        <li>Attach spoke VPCs; give them separate subnets for workloads and TGW attachments</li>
+                        <li>Route <code>0.0.0.0/0</code> from spokes to the Transit Gateway</li>
+                        <li>Test: a spoke instance's public IP should match the egress NAT IP</li>
+                        <li>Add Network Firewall to the egress VPC for domain filtering and stateful inspection</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Shape a Multi-Cloud Decision</div>
+                    <ol style="margin: 10px 0 10px 20px;">
+                        <li>Write down the real motivations (resilience, M&amp;A, regulation, best-of-breed service)</li>
+                        <li>Turn them into measurable business outcomes</li>
+                        <li>Decide the intended cloud mix per application and data domain</li>
+                        <li>Choose the shared layer: identity, policy intent, observability, IaC tooling</li>
+                        <li>Keep cloud-native depth where it differentiates; abstract only where portability pays back</li>
+                        <li>Prepare skills, processes and unified operations before migrating</li>
+                    </ol>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Run a Well-Architected Review</div>
+                    <ol style="margin: 10px 0 10px 20px;">
+                        <li>Define the workload in the Well-Architected Tool</li>
+                        <li>Answer the framework's questions pillar by pillar</li>
+                        <li>Review the high- and medium-risk items it surfaces</li>
+                        <li>Turn findings into a prioritized improvement backlog</li>
+                        <li>Repeat on a regular cadence, not once</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section" data-category="tips">
+                <h2 class="section-title">Tips &amp; Gotchas</h2>
+
+                <div class="tip">
+                    <div class="tip-title">⚠️ SCPs and RCPs Never Grant Access</div>
+                    They only set ceilings. A permissive SCP doesn't give anyone access; identity or resource policies must still allow the action. Equally, an SCP doesn't touch the management account, service-linked roles or AWS service principals.
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">⚠️ Proactive Controls Only See CloudFormation</div>
+                    They evaluate resources deployed through CloudFormation templates. Console or direct API calls bypass them, so pair them with preventive SCPs and detective Config rules.
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Landing Zone · Gotchas</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Mandatory controls are always on and can't be changed; elective and strongly recommended ones can</li>
+                        <li>Detective controls only work in Regions Control Tower supports; preventive controls apply in all Regions</li>
+                        <li>AWS creates a default VPC in every Region of a new account, including Regions Control Tower doesn't govern; it differs from the VPC Control Tower provisions</li>
+                        <li>You pay for the AWS services that implement the landing zone and its mandatory controls</li>
+                        <li>Keep the management account minimal; run workloads and tooling elsewhere</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Security · Gotchas</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>An RCP that denies external access doesn't stop an AWS service writing through a service-linked role</li>
+                        <li>RCP coverage is service-by-service; anything uncovered needs resource-based policies instead</li>
+                        <li>Use <code>aws:PrincipalIsAWSService</code> and <code>aws:SourceOrgID</code> style conditions to avoid breaking service-to-service integrations</li>
+                        <li>Test perimeters on a test OU first; a broken organization-wide deny is an outage for every account</li>
+                        <li>Findings are only as good as coverage: auto-enable for new accounts and track the percentage covered</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Platform · Gotchas</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Centralized egress is a cost and blast-radius trade-off: Transit Gateway data processing versus NAT per spoke, and a shared hub as a shared dependency</li>
+                        <li>Inspection through a Transit Gateway needs appliance mode for stateful flows across AZs</li>
+                        <li>Transit Gateways are regional, so multi-Region means peering and a route plan</li>
+                        <li>Don't force S3 and DynamoDB traffic through the hub; use gateway endpoints in each spoke</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Multi-Cloud · Gotchas</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Multi-cloud by accident (team preference, acquisitions) is not the same as multi-cloud by design; govern both, but plan them differently</li>
+                        <li>Lowest-common-denominator abstractions can forfeit the native features you chose each cloud for</li>
+                        <li>Identity is the cheapest place to unify first and the most expensive to retrofit</li>
+                        <li>Cross-cloud data movement carries egress cost, latency and residency questions</li>
+                        <li>Equivalent-sounding services rarely behave identically; compare the details before promising parity</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section" data-category="links">
+                <h2 class="section-title">Links / Resources</h2>
+
+                <div class="card">
+                    <div class="card-title">AWS Landing Zone &amp; Control Tower</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><a href="https://docs.aws.amazon.com/controltower/latest/userguide/aws-multi-account-landing-zone.html" target="_blank">Multi-account strategy for your Control Tower landing zone</a></li>
+                        <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/designing-control-tower-landing-zone/introduction.html" target="_blank">Designing an AWS Control Tower landing zone</a></li>
+                        <li><a href="https://docs.aws.amazon.com/controltower/latest/userguide/how-controls-work.html" target="_blank">How Control Tower controls work</a></li>
+                        <li><a href="https://docs.aws.amazon.com/controltower/latest/controlreference/control-behavior.html" target="_blank">Control behavior and guidance</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">AWS Security &amp; Data Perimeter</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/checklist.html" target="_blank">SRA best practices checklist</a></li>
+                        <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/management-account.html" target="_blank">Management account, trusted access and delegated administrators</a></li>
+                        <li><a href="https://github.com/aws-samples/aws-security-reference-architecture-examples" target="_blank">SRA examples (GitHub)</a></li>
+                        <li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_data-perimeters.html" target="_blank">Establish permissions guardrails using data perimeters</a></li>
+                        <li><a href="https://github.com/aws-samples/data-perimeter-policy-examples" target="_blank">Data perimeter policy examples (GitHub)</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Well-Architected, Networking &amp; Multi-Cloud</div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><a href="https://aws.amazon.com/es/blogs/apn/the-6-pillars-of-the-aws-well-architected-framework/" target="_blank">The 6 pillars of the AWS Well-Architected Framework</a></li>
+                        <li><a href="https://pulumi.com/blog/advanced-aws-networking-part-1/" target="_blank">Hub-and-spoke with centralized egress and inspection (Pulumi)</a></li>
+                        <li><a href="https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/hybrid/strategy" target="_blank">Strategic considerations of hybrid and multicloud (Microsoft CAF)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>No results found. Try a different search term or filter.</p>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-title">Ideas to Life</div>
+                <div class="footer-subtitle">Published by Alexandre Franco · <a href="https://ideas-to-life.ai" target="_blank">ideas-to-life.ai</a></div>
+                <div class="footer-tagline">
+                    Turning ideas into consumer experiences with Generative AI.<br>
+                    — Built with transparency. Shipped with intent.
+                </div>
+                <div class="footer-links">
+                    <span>© 2026 Ideas to Life. All rights reserved.</span>
+                    <span>·</span>
+                    <a href="#" target="_blank">RSS</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const searchBox = document.getElementById('searchBox');
+        const content = document.getElementById('content');
+        const sections = document.querySelectorAll('.section');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+
+        let currentFilter = 'all';
+
+        // Search functionality
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filterContent(searchTerm, currentFilter);
+        });
+
+        // Filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                currentFilter = button.dataset.filter;
+                filterContent(searchBox.value.toLowerCase(), currentFilter);
+            });
+        });
+
+        function filterContent(searchTerm, filter) {
+            let visibleCount = 0;
+
+            sections.forEach(section => {
+                const category = section.dataset.category;
+                
+                // Check if category matches the filter
+                const matchesFilter = filter === 'all' || category === filter;
+                
+                // For search, check both section title and individual cards
+                let matchesSearch = searchTerm === '';
+                let hasMatchingCards = false;
+                
+                if (searchTerm !== '') {
+                    const sectionTitle = section.querySelector('.section-title').textContent.toLowerCase();
+                    const cards = section.querySelectorAll('.card, .tip');
+                    
+                    // Check section title
+                    if (sectionTitle.includes(searchTerm)) {
+                        matchesSearch = true;
+                    }
+                    
+                    // Check individual cards and hide/show them
+                    cards.forEach(card => {
+                        const cardText = card.textContent.toLowerCase();
+                        if (cardText.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            matchesSearch = true;
+                            hasMatchingCards = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                } else {
+                    // Show all cards when no search term
+                    const cards = section.querySelectorAll('.card, .tip');
+                    cards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                }
+
+                if (matchesSearch && matchesFilter) {
+                    section.classList.remove('hidden');
+                    visibleCount++;
+                    
+                    // Highlight search term
+                    if (searchTerm !== '') {
+                        highlightText(section, searchTerm);
+                    } else {
+                        removeHighlights(section);
+                    }
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function highlightText(element, searchTerm) {
+            const cards = element.querySelectorAll('.card, .tip');
+            cards.forEach(card => {
+                const cardTitle = card.querySelector('.card-title, .tip-title');
+                if (cardTitle) {
+                    const text = cardTitle.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        card.style.borderLeftColor = '#ffc107';
+                        card.style.background = '#fff9e6';
+                    }
+                }
+            });
+        }
+
+        function removeHighlights(element) {
+            const cards = element.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.style.borderLeftColor = '#667eea';
+                card.style.background = '#f8f9fa';
+            });
+            const tips = element.querySelectorAll('.tip');
+            tips.forEach(tip => {
+                tip.style.borderLeftColor = '#ffc107';
+                tip.style.background = '#fff3cd';
+            });
+        }
+
+        // Add copy functionality to code blocks
+        document.querySelectorAll('.command').forEach(cmd => {
+            cmd.style.cursor = 'pointer';
+            cmd.title = 'Click to copy';
+            cmd.addEventListener('click', () => {
+                const text = cmd.textContent.replace(/\s+/g, ' ').trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = cmd.style.background;
+                    cmd.style.background = '#4caf50';
+                    setTimeout(() => {
+                        cmd.style.background = original;
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS AI Reference Architecture Cheat Sheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d3561 0%, #1a1f3a 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .provenance {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            margin-bottom: 15px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .search-section {
+            padding: 30px 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        .section.hidden {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2d3561;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: #2d3561;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .command {
+            background: #2d3561;
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background: #fff59d;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        footer {
+            background: #000000;
+            color: #808080;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .footer-subtitle {
+            color: #808080;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-tagline {
+            font-style: italic;
+            color: #808080;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            color: #808080;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .provenance {
+                font-size: 0.7rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .search-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="provenance">An Ideas to Life experiment</div>
+            <h1>☁️ AWS AI Reference Architecture Cheat Sheet</h1>
+            <p class="subtitle">Your quick reference for building AI and Gen AI workloads on AWS</p>
+        </header>
+
+        <div class="search-section">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search commands, tips, or workflows...">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="getting-started">Getting Started</button>
+                <button class="filter-btn" data-filter="concepts">Core Concepts</button>
+                <button class="filter-btn" data-filter="commands">Commands</button>
+                <button class="filter-btn" data-filter="workflows">Workflows</button>
+                <button class="filter-btn" data-filter="tips">Tips &amp; Gotchas</button>
+                <button class="filter-btn" data-filter="resources">Resources</button>
+            </div>
+        </div>
+
+        <div class="content" id="content">
+<div class="section" data-category="getting-started">
+<h2 class="section-title">Getting Started</h2>
+<div class="tip"><div class="tip-title">🧭 Start Here</div><strong>1. Start simple:</strong> call a model through Amazon Bedrock as-is, then prompt engineering, then RAG<br><strong>2. Customize last:</strong> fine-tuning, continued pre-training, or a custom model only when the simpler steps fall short<br><strong>3. Add safety early:</strong> guardrails, logging, and evaluation belong in the pilot, not after it<br><strong>4. Add agents</strong> when the task needs multi-step reasoning and tool use<br><strong>5. Review</strong> the design against the Well-Architected Generative AI Lens before production</div><div class="card"><div class="card-title">Which AWS Service Family?</div><table><thead><tr><th>If you need…</th><th>Start with</th></tr></thead><tbody><tr><td><strong>Many foundation models behind one API</strong></td><td>Amazon Bedrock</td></tr><tr><td><strong>To build, train, or host your own models</strong></td><td>Amazon SageMaker AI</td></tr><tr><td><strong>Agents at scale, any framework or model</strong></td><td>Strands Agents SDK + Amazon Bedrock AgentCore</td></tr><tr><td><strong>Ready-made assistants</strong></td><td>Amazon Q family (confirm current product names)</td></tr></tbody></table></div><div class="card"><div class="card-title">Customization Spectrum</div><p>Climb only as far as the problem demands (cost, effort, and control all rise with each step):</p><div class="command">Use as-is → Prompt engineering → RAG → Fine-tuning → Continued pre-training → Custom model (Amazon Nova Forge)</div></div>
+</div>
+<div class="section" data-category="concepts">
+<h2 class="section-title">Core Concepts</h2>
+<div class="card"><div class="card-title">Reference Stack: Six Layers</div><table><thead><tr><th>Layer</th><th>AWS building blocks</th><th>Role</th></tr></thead><tbody><tr><td><strong>1. Models</strong></td><td>Bedrock (Claude, Nova, Llama, Mistral…), SageMaker AI</td><td>Model access, customization, evaluation</td></tr><tr><td><strong>2. Knowledge</strong></td><td>Bedrock Knowledge Bases + OpenSearch, Aurora pgvector, or S3 Vectors</td><td>RAG ingestion and retrieval</td></tr><tr><td><strong>3. Agents</strong></td><td>Strands Agents SDK, Bedrock AgentCore</td><td>Orchestration, tools, state</td></tr><tr><td><strong>4. Safety</strong></td><td>Bedrock Guardrails</td><td>Content, PII, and grounding checks</td></tr><tr><td><strong>5. Security</strong></td><td>IAM, KMS, VPC + PrivateLink, CloudTrail</td><td>Access, encryption, audit</td></tr><tr><td><strong>6. Observability</strong></td><td>CloudWatch, AgentCore Observability, Bedrock evaluation</td><td>Monitoring and quality measurement</td></tr></tbody></table></div><div class="card"><div class="card-title">Bedrock AgentCore</div><p>A modular agent platform: use the services together or independently. It is model- and framework-agnostic and supports MCP and A2A.</p><ul style="margin: 10px 0 10px 20px;"><li><strong>Runtime:</strong> serverless, isolated sessions, scales to zero</li><li><strong>Memory:</strong> short-term (multi-turn) and long-term (cross-session)</li><li><strong>Gateway:</strong> turns APIs and Lambda functions into MCP-compatible tools</li><li><strong>Identity:</strong> works with Cognito, Okta, Microsoft Entra ID</li><li><strong>Policy:</strong> intercepts tool calls before execution</li><li><strong>Also:</strong> Browser, Code Interpreter, Observability, Registry</li></ul></div><div class="card"><div class="card-title">Agent Patterns</div><ul style="margin: 10px 0 10px 20px;"><li><strong>Workflow orchestration agent:</strong> coordinates multistep, long-running tasks across workers</li><li><strong>Multi-agent collaboration:</strong> role-specialized agents solving a task together</li><li><strong>Strands primitives:</strong> agents-as-tools, handoffs, swarms, graphs (they nest)</li><li><strong>Composable:</strong> real systems usually blend two or more patterns</li></ul></div><div class="card"><div class="card-title">Well-Architected Generative AI Lens</div><p>Applies the six Well-Architected pillars across six lifecycle phases for workloads on Bedrock or customer-managed SageMaker AI models. Key design principle: <strong>controlled autonomy</strong>. It includes eight scenarios, such as autonomous call centers, knowledge worker co-pilots, and multi-tenant generative AI services.</p></div>
+</div>
+<div class="section" data-category="commands">
+<h2 class="section-title">Commands & Shortcuts</h2>
+<div class="tip"><div class="tip-title">⚡ Before You Run These</div>Replace the UPPERCASE placeholders. You need AWS credentials, Bedrock model access, and IAM permissions. Click any block to copy it.</div><div class="card"><div class="card-title">Discover Models</div><div class="command">aws bedrock list-foundation-models --by-provider anthropic</div><div class="command">aws bedrock list-inference-profiles</div></div><div class="card"><div class="card-title">Call a Model (Converse API)</div><div class="command">aws bedrock-runtime converse --model-id MODEL_OR_PROFILE_ID --messages '[{"role":"user","content":[{"text":"Explain RAG in one sentence"}]}]'</div></div><div class="card"><div class="card-title">Query a Knowledge Base</div><div class="command">aws bedrock-agent-runtime retrieve --knowledge-base-id KB_ID --retrieval-query '{"text":"What is our refund policy?"}'</div></div><div class="card"><div class="card-title">Test a Guardrail</div><div class="command">aws bedrock-runtime apply-guardrail --guardrail-identifier GUARDRAIL_ID --guardrail-version 1 --source INPUT --content '[{"text":{"text":"Hello, my email is jane@example.com"}}]'</div></div><div class="card"><div class="card-title">Start an Agent (Strands)</div><div class="command">pip install strands-agents strands-agents-tools</div><div class="command">python -c "from strands import Agent; Agent()('What is RAG?')"</div><p style="margin-top: 10px;">An agent is a model, tools, and a prompt in a loop. Default model settings can change between SDK versions.</p></div>
+</div>
+<div class="section" data-category="workflows">
+<h2 class="section-title">Common Workflows</h2>
+<div class="card"><div class="card-title">Use Case → Reference Pattern</div><table><thead><tr><th>Use case</th><th>Pattern</th><th>Core AWS services</th></tr></thead><tbody><tr><td><strong>Enterprise Q&amp;A, co-pilot</strong></td><td>RAG</td><td>Bedrock Knowledge Bases, vector store, Guardrails</td></tr><tr><td><strong>Autonomous task agent</strong></td><td>Model-driven agent</td><td>Strands on AgentCore Runtime, Gateway, Memory, Identity</td></tr><tr><td><strong>Multi-step business process</strong></td><td>Workflow orchestration agent</td><td>Bedrock, Step Functions or EventBridge, Lambda, DynamoDB/S3/RDS for state</td></tr><tr><td><strong>Specialist agent teams</strong></td><td>Multi-agent collaboration</td><td>Agents on Bedrock/SageMaker/Lambda, SQS or EventBridge messaging, shared memory in DynamoDB/S3/OpenSearch</td></tr><tr><td><strong>Summaries with privacy (e.g. call transcripts)</strong></td><td>Guardrails PII redaction</td><td>Bedrock + Guardrails sensitive information filters</td></tr><tr><td><strong>Domain-specific behavior</strong></td><td>Model customization</td><td>Bedrock custom models or SageMaker AI</td></tr></tbody></table></div><div class="card"><div class="card-title">RAG Pipeline</div><ol style="margin: 10px 0 10px 20px;"><li>Land documents in S3 (or another supported data source)</li><li>Create a knowledge base and choose a vector store</li><li>Run a sync: chunk, embed, and index the content</li><li>At query time, retrieve relevant chunks (or retrieve and generate)</li><li>Apply guardrails, including contextual grounding checks, to the answer</li><li>Evaluate retrieval and generation quality, then iterate</li></ol></div><div class="card"><div class="card-title">Production Agent Pipeline</div><ol style="margin: 10px 0 10px 20px;"><li>Define the agent: model, tools, system prompt</li><li>Expose APIs and Lambda functions as MCP tools through Gateway</li><li>Deploy to AgentCore Runtime</li><li>Add Memory for multi-turn and cross-session context</li><li>Connect your identity provider; add Policy on tool calls</li><li>Monitor with Observability (CloudWatch-based) and evaluate regularly</li></ol></div><div class="card"><div class="card-title">Vector Store Options for Knowledge Bases</div><table><thead><tr><th>Store</th><th>Notes</th></tr></thead><tbody><tr><td><strong>OpenSearch</strong></td><td>Serverless or managed cluster, both supported</td></tr><tr><td><strong>Aurora PostgreSQL (pgvector)</strong></td><td>Customer-managed option</td></tr><tr><td><strong>S3 Vectors</strong></td><td>Durable, cost-optimized, subsecond queries; accepts a performance trade-off for scale</td></tr></tbody></table></div>
+</div>
+<div class="section" data-category="tips">
+<h2 class="section-title">Tips & Gotchas</h2>
+<div class="tip"><div class="tip-title">💸 Cost Levers</div><ul style="margin: 10px 0 10px 20px;"><li><strong>Prompt caching:</strong> up to 90% lower input cost on repeated context</li><li><strong>Batch inference:</strong> roughly 50% lower price for offline work on supported models</li><li><strong>Intelligent Prompt Routing:</strong> up to 30% savings, per AWS</li><li><strong>Tiers:</strong> Flex for dev/test, Standard for most production; check the docs for Priority and Reserved</li></ul></div><div class="tip"><div class="tip-title">🧊 Prompt Caching Rules</div>Put stable content first and dynamic content last. Meet the model's checkpoint minimum. It does not work with batch inference. In multi-tenant apps, enforce tenant authorization before building the prompt.</div><div class="tip"><div class="tip-title">🌍 Cross-Region Inference</div>Geographic profiles keep data inside US, EU, or APAC. Global profiles route anywhere and cost roughly 10% less, but need explicit policy allowance; organizations with strict residency can block them with an SCP. CloudWatch and CloudTrail log only in the source Region.</div><div class="tip"><div class="tip-title">🛡️ Guardrails</div>Apply them to inputs and outputs. ApplyGuardrail works without invoking a model and with self-hosted or third-party models. Automated Reasoning accuracy figures (up to 99%) are AWS claims: validate on your own data.</div><div class="tip"><div class="tip-title">🔐 Data Privacy</div>AWS states Bedrock inputs and outputs are not shared with model providers or used to train base models. Tuning uses a private copy. Use KMS, PrivateLink, and log to S3 or CloudWatch for audit.</div><div class="tip"><div class="tip-title">⚠️ Vector Store Gotchas</div>Embedding dimensions must match an existing S3 Vectors index or ingestion fails. Newer OpenSearch Serverless NextGen collections were not yet compatible with the Knowledge Bases Retrieve API in AWS's latest post: recheck before choosing it. Managed OpenSearch features may lag in Knowledge Bases.</div><div class="tip"><div class="tip-title">📏 Model Choice</div>The biggest model is not always the best one. Set evaluation criteria first, then test with Bedrock model evaluation, including LLM-as-judge and RAG evaluation.</div>
+</div>
+<div class="section" data-category="resources">
+<h2 class="section-title">Links & Resources</h2>
+<div class="card"><div class="card-title">Official Documentation</div><ul style="margin: 10px 0 10px 20px;"><li><strong>Well-Architected Generative AI Lens:</strong> <a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html" target="_blank">https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html</a></li><li><strong>Bedrock AgentCore overview:</strong> <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html" target="_blank">https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html</a></li><li><strong>AgentCore FAQs:</strong> <a href="https://aws.amazon.com/bedrock/agentcore/faqs/" target="_blank">https://aws.amazon.com/bedrock/agentcore/faqs/</a></li><li><strong>Agentic AI patterns (Prescriptive Guidance):</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/agentic-workflow-patterns.html" target="_blank">https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/agentic-workflow-patterns.html</a></li><li><strong>Agentic AI frameworks:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/frameworks.html" target="_blank">https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/frameworks.html</a></li><li><strong>Foundation model strategy:</strong> <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-enterprise-ready-gen-ai-platform/model.html" target="_blank">https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-enterprise-ready-gen-ai-platform/model.html</a></li><li><strong>Choosing a generative AI service:</strong> <a href="https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html" target="_blank">https://docs.aws.amazon.com/decision-guides/latest/decision-guides/genai-guide.html</a></li><li><strong>Customization spectrum:</strong> <a href="https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/" target="_blank">https://aws.amazon.com/blogs/machine-learning/the-generative-ai-customization-spectrum-from-prompt-engineering-to-custom-models-on-aws/</a></li><li><strong>Selecting a vector store:</strong> <a href="https://aws.amazon.com/blogs/machine-learning/selecting-a-vector-store-for-amazon-bedrock-knowledge-bases/" target="_blank">https://aws.amazon.com/blogs/machine-learning/selecting-a-vector-store-for-amazon-bedrock-knowledge-bases/</a></li><li><strong>Bedrock Guardrails:</strong> <a href="https://aws.amazon.com/bedrock/guardrails/" target="_blank">https://aws.amazon.com/bedrock/guardrails/</a></li><li><strong>Capacity and cost optimization:</strong> <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html" target="_blank">https://docs.aws.amazon.com/bedrock/latest/userguide/capacity-limits-cost-optimization.html</a></li><li><strong>Cross-Region inference:</strong> <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html" target="_blank">https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html</a></li><li><strong>Bedrock security and privacy:</strong> <a href="https://aws.amazon.com/bedrock/security-compliance" target="_blank">https://aws.amazon.com/bedrock/security-compliance</a></li><li><strong>Strands Agents SDK:</strong> <a href="https://aws.amazon.com/blogs/opensource/introducing-strands-agents-an-open-source-ai-agents-sdk/" target="_blank">https://aws.amazon.com/blogs/opensource/introducing-strands-agents-an-open-source-ai-agents-sdk/</a></li></ul></div>
+</div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <p>No results found. Try a different search term or filter.</p>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-title">Ideas to Life</div>
+                <div class="footer-subtitle">Published by Alexandre Franco · <a href="https://ideas-to-life.ai" target="_blank">ideas-to-life.ai</a></div>
+                <div class="footer-tagline">
+                    Turning ideas into consumer experiences with Generative AI.<br>
+                    — Built with transparency. Shipped with intent.
+                </div>
+                <div class="footer-links">
+                    <span>© 2026 Ideas to Life. All rights reserved.</span>
+                    <span>·</span>
+                    <a href="#" target="_blank">RSS</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const searchBox = document.getElementById('searchBox');
+        const content = document.getElementById('content');
+        const sections = document.querySelectorAll('.section');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+
+        let currentFilter = 'all';
+
+        // Search functionality
+        searchBox.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            filterContent(searchTerm, currentFilter);
+        });
+
+        // Filter buttons
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                currentFilter = button.dataset.filter;
+                filterContent(searchBox.value.toLowerCase(), currentFilter);
+            });
+        });
+
+        function filterContent(searchTerm, filter) {
+            let visibleCount = 0;
+
+            sections.forEach(section => {
+                const category = section.dataset.category;
+                
+                // Check if category matches the filter
+                const matchesFilter = filter === 'all' || category === filter;
+                
+                // For search, check both section title and individual cards
+                let matchesSearch = searchTerm === '';
+                let hasMatchingCards = false;
+                
+                if (searchTerm !== '') {
+                    const sectionTitle = section.querySelector('.section-title').textContent.toLowerCase();
+                    const cards = section.querySelectorAll('.card, .tip');
+                    
+                    // Check section title
+                    if (sectionTitle.includes(searchTerm)) {
+                        matchesSearch = true;
+                    }
+                    
+                    // Check individual cards and hide/show them
+                    cards.forEach(card => {
+                        const cardText = card.textContent.toLowerCase();
+                        if (cardText.includes(searchTerm)) {
+                            card.style.display = 'block';
+                            matchesSearch = true;
+                            hasMatchingCards = true;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                } else {
+                    // Show all cards when no search term
+                    const cards = section.querySelectorAll('.card, .tip');
+                    cards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                }
+
+                if (matchesSearch && matchesFilter) {
+                    section.classList.remove('hidden');
+                    visibleCount++;
+                    
+                    // Highlight search term
+                    if (searchTerm !== '') {
+                        highlightText(section, searchTerm);
+                    } else {
+                        removeHighlights(section);
+                    }
+                } else {
+                    section.classList.add('hidden');
+                }
+            });
+
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function highlightText(element, searchTerm) {
+            const cards = element.querySelectorAll('.card, .tip');
+            cards.forEach(card => {
+                const cardTitle = card.querySelector('.card-title, .tip-title');
+                if (cardTitle) {
+                    const text = cardTitle.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        card.style.borderLeftColor = '#ffc107';
+                        card.style.background = '#fff9e6';
+                    }
+                }
+            });
+        }
+
+        function removeHighlights(element) {
+            const cards = element.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.style.borderLeftColor = '#667eea';
+                card.style.background = '#f8f9fa';
+            });
+            const tips = element.querySelectorAll('.tip');
+            tips.forEach(tip => {
+                tip.style.borderLeftColor = '#ffc107';
+                tip.style.background = '#fff3cd';
+            });
+        }
+
+        // Add copy functionality to code blocks
+        document.querySelectorAll('.command').forEach(cmd => {
+            cmd.style.cursor = 'pointer';
+            cmd.title = 'Click to copy';
+            cmd.addEventListener('click', () => {
+                const text = cmd.textContent.replace(/\s+/g, ' ').trim();
+                navigator.clipboard.writeText(text).then(() => {
+                    const original = cmd.style.background;
+                    cmd.style.background = '#4caf50';
+                    setTimeout(() => {
+                        cmd.style.background = original;
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
